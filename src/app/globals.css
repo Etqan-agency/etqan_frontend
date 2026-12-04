@@ -13,6 +13,8 @@
 
   --background: #f6f8fb;
   --secondary: #e9eff6;
+  /* Raised cards and inputs: white on the light page, a lifted navy on the dark one */
+  --surface: #ffffff;
   --foreground: var(--navy);
   /* #636b88 (not the original #6b7390) so muted copy clears WCAG AA 4.5:1 on --background and --secondary */
   --muted: #636b88;
@@ -23,6 +25,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-secondary: var(--secondary);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -348,6 +351,7 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --background: #090b16;
   --secondary: #10142a;
+  --surface: #0f1326;
   --foreground: #f4f7fb;
   --muted: #9aa3bf;
   --border: rgba(255, 255, 255, 0.12);

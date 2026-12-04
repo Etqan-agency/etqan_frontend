@@ -39,7 +39,7 @@ const SERVICE_SLUG: Record<ProjectType, string> = {
 const budgetBucket = (low: number) => (low < 3000 ? "Under $3,000" : low < 10000 ? "$3,000 – $10,000" : low < 30000 ? "$10,000 – $30,000" : "$30,000+");
 
 const choiceBase =
-  "flex cursor-pointer flex-col gap-1 rounded-xl border border-border bg-white p-5 transition-colors hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-secondary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary";
+  "flex cursor-pointer flex-col gap-1 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary/15 has-[:checked]:ring-1 has-[:checked]:ring-primary has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary";
 const inputCls =
   "w-full border-b border-border bg-transparent py-3 text-base text-foreground placeholder:text-muted transition-colors focus:border-primary focus:outline-none";
 
@@ -205,7 +205,7 @@ export default function CostCalculator({ t, locale, fallbackEmail, privacy }: { 
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <label htmlFor={f("currency")} className="text-sm text-muted">{t.currency}</label>
-            <select id={f("currency")} value={currency} onChange={(e) => setCurrency(e.target.value as Currency)} className="rounded-full border border-border bg-white px-4 py-2 text-sm" dir="ltr">
+            <select id={f("currency")} value={currency} onChange={(e) => setCurrency(e.target.value as Currency)} className="rounded-full border border-border bg-surface px-4 py-2 text-sm" dir="ltr">
               {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
@@ -231,7 +231,7 @@ export default function CostCalculator({ t, locale, fallbackEmail, privacy }: { 
             </p>
           </div>
 
-          <form onSubmit={submit} className="rounded-2xl border border-border bg-white p-8 md:p-10">
+          <form onSubmit={submit} className="rounded-2xl border border-border bg-surface p-8 md:p-10">
             {TURNSTILE_SITE_KEY && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />}
             <h2 className="text-2xl font-medium tracking-[-0.02em]">{t.lead.title}</h2>
             <p className="mt-2 text-sm text-muted">{t.lead.text}</p>

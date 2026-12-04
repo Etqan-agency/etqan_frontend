@@ -65,7 +65,7 @@ export default function WebsiteOrAppQuiz({ t, locale, currency }: { t: T; locale
   const q = t.questions[step];
   const options = SCORES[step].length;
   return (
-    <div className="rounded-2xl border border-border bg-white p-6 md:p-12">
+    <div className="rounded-2xl border border-border bg-surface p-6 md:p-12">
       <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-muted" aria-live="polite">
         {t.progress.replace("{n}", String(step + 1)).replace("{total}", String(total))}
       </p>
