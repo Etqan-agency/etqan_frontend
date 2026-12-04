@@ -84,6 +84,7 @@ const SECTION_LABELS: Record<keyof CopyTree, Record<Locale, string>> = {
   thankYou: { en: "Thank-you page", ar: "صفحة الشكر" },
   detail: { en: "Services & projects pages", ar: "صفحات الخدمات والمشاريع" },
   blog: { en: "Blog", ar: "المدونة" },
+  tools: { en: "Free tools (calculator & quiz)", ar: "الأدوات المجانية (الحاسبة والاختبار)" },
   notFound: { en: "404 page", ar: "صفحة 404" },
   a11y: { en: "Accessibility labels", ar: "تسميات الوصول" },
   legal: { en: "Legal pages & services menu", ar: "الصفحات القانونية وقائمة الخدمات" },

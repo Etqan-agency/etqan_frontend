@@ -25,6 +25,7 @@ export async function getNav(locale: Locale, path: string) {
     },
     { label: t.projects, href: p("/projects") },
     ...(showBlog ? [{ label: t.blog, href: p("/blog") }] : []),
+    { label: t.tools, href: p("/tools") },
     { label: t.contact, href: p("/contact") },
   ];
   const other: Locale = locale === "ar" ? "en" : "ar";
