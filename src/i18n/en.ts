@@ -37,6 +37,12 @@ const en = {
     phrases: ["Building Tomorrow", "Shaping Futures", "Shipping Products"],
     scroll: "Scroll",
   },
+  peak: {
+    switchLabel: "SWITCH", segmented: "SEGMENTED", range: "RANGE", hold: "HOLD TO CONFIRM", stepper: "STEPPER",
+    light: "Light", gravity: "Gravity", modes: ["Dots", "Lines", "Mesh"],
+    holdLabel: "Hold to pulse", holdDone: "Pulsed ✓", seeWork: "See our work",
+    bookingBold: "Booking", bookingRest: "projects now", tryIt: "Everything here is live. Try it.",
+  },
   brands: { heading: "AI models & tools we build with", stackHeading: "The technology behind our work" },
   whatWeDo: {
     heading: ["What We", "Do"],

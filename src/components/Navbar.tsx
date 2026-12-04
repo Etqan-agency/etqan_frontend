@@ -230,10 +230,6 @@ function DropdownItem({
   const id = useId();
   const root = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  // True while the menu is open only because the mouse is over it — a click then pins it open
-  // instead of toggling it shut under the cursor.
-  const hoverOpened = useRef(false);
 
   useEffect(() => setOpen(false), [pathname, setOpen]);
 
@@ -246,41 +242,21 @@ function DropdownItem({
     return () => document.removeEventListener("pointerdown", onDown);
   }, [open, setOpen]);
 
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
-
   const focusFirst = () => requestAnimationFrame(() => root.current?.querySelector<HTMLAnchorElement>("[data-menu-item]")?.focus());
 
   return (
     <li
       ref={root}
       className="flex h-20 items-center"
-      onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse") return;
-        clearTimeout(closeTimer.current);
-        if (!open) {
-          hoverOpened.current = true;
-          setOpen(true);
-        }
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType !== "mouse") return;
-        closeTimer.current = setTimeout(() => {
-          if (root.current?.contains(document.activeElement) && !hoverOpened.current) return;
-          hoverOpened.current = false;
-          setOpen(false);
-        }, 180);
-      }}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
           e.preventDefault();
-          hoverOpened.current = false;
           setOpen(false);
           button.current?.focus();
         }
       }}
       onBlur={(e) => {
         if (!root.current?.contains(e.relatedTarget as Node | null)) {
-          hoverOpened.current = false;
           setOpen(false);
         }
       }}
@@ -290,15 +266,11 @@ function DropdownItem({
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => {
-          if (open && hoverOpened.current) hoverOpened.current = false;
-          else setOpen(!open);
-        }}
+        onClick={() => setOpen(!open)}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault();
-            hoverOpened.current = false;
-            setOpen(true);
+              setOpen(true);
             focusFirst();
           }
         }}

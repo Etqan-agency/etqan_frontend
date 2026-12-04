@@ -65,12 +65,12 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
   const site = await getSite(locale);
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={readex.variable} suppressHydrationWarning>
+    <html lang={locale} dir={dirOf(locale)} className={readex.variable} data-theme="dark" suppressHydrationWarning>
       <head>
         {/* Apply a saved "Pause animations" choice before first paint (see MotionToggle). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(localStorage.getItem('etqan_motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}",
+            __html: "try{if(localStorage.getItem('etqan_motion')==='paused')document.documentElement.classList.add('motion-paused');document.documentElement.dataset.theme=localStorage.getItem('etqan_theme')==='light'?'light':'dark'}catch(e){}",
           }}
         />
         <StructuredData contact={site.contact} locale={locale} description={t.meta.description} />

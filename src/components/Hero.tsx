@@ -63,10 +63,10 @@ export default function Hero({ children, id = "vision" }: { children?: React.Rea
           loop
           playsInline
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="hero-hand-video absolute inset-0 h-full w-full object-cover object-center"
         />
         {/* Brand tint: the black robotic hand reads as ETQAN navy, the white backdrop stays white */}
-        <div className="absolute inset-0 bg-navy mix-blend-lighten" />
+        <div className="hero-hand-tint absolute inset-0 bg-navy mix-blend-lighten" />
         {/* White fade-up behind the bottom copy; the hand above it is untouched */}
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/80 to-transparent" />
       </div>

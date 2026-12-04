@@ -39,6 +39,12 @@ const ar: Dictionary = {
     phrases: ["نبني الغد", "نصنع المستقبل", "نطلق المنتجات"],
     scroll: "مرّر",
   },
+  peak: {
+    switchLabel: "مفتاح", segmented: "تبويب", range: "نطاق", hold: "اضغط للتأكيد", stepper: "عدّاد",
+    light: "فاتح", gravity: "الجاذبية", modes: ["نقاط", "خطوط", "شبكة"],
+    holdLabel: "اضغط مطولًا", holdDone: "تمّ ✓", seeWork: "شاهد أعمالنا",
+    bookingBold: "نستقبل", bookingRest: "مشاريع جديدة الآن", tryIt: "كل ما هنا حيّ. جرّبه.",
+  },
   brands: { heading: "نماذج وأدوات الذكاء الاصطناعي التي نبني بها", stackHeading: "التقنيات التي نبني بها" },
   whatWeDo: {
     heading: ["ماذا", "نقدّم"],

@@ -3,25 +3,29 @@
 import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Fragment, useMemo, useRef } from "react";
 import Link from "next/link";
+import { useTheme } from "@/lib/theme";
 import type { Dictionary } from "@/i18n";
 
 // Unrevealed words stay readable (≥3:1 for this large text) — the reveal still reads as ink filling in.
-const FADED = "rgba(21, 25, 52, 0.5)";
-const INK = "rgba(21, 25, 52, 1)";
+const COLORS = {
+  light: ["rgba(21, 25, 52, 0.5)", "rgba(21, 25, 52, 1)"],
+  dark: ["rgba(244, 247, 251, 0.45)", "rgba(244, 247, 251, 1)"],
+} as const;
 // Each word inks in over WORD_SPAN of the timeline, starting STAGGER after the previous one.
 const WORD_SPAN = 0.5;
 const STAGGER = 0.1;
 const quintOut = (t: number) => 1 - Math.pow(1 - t, 5);
 
-function Word({ word, index, total, progress }: { word: string; index: number; total: number; progress: MotionValue<number> }) {
+function Word({ word, index, total, progress, colors }: { word: string; index: number; total: number; progress: MotionValue<number>; colors: readonly [string, string] }) {
   const length = WORD_SPAN + STAGGER * (total - 1);
   const start = (index * STAGGER) / length;
-  const color = useTransform(progress, [start, start + WORD_SPAN / length], [FADED, INK], { ease: quintOut });
+  const color = useTransform(progress, [start, start + WORD_SPAN / length], [colors[0], colors[1]], { ease: quintOut });
   return <motion.span className="word" style={{ color }}>{word}</motion.span>;
 }
 
 export default function About({ text, t, href }: { text: string; t: Dictionary["about"]; href: string }) {
   const VALUES = t.values;
+  const colors = COLORS[useTheme()];
   const textRef = useRef<HTMLParagraphElement>(null);
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
   // Word-by-word reveal scrubbed to scroll: starts when the paragraph's top reaches 80% of the viewport and
@@ -40,7 +44,7 @@ export default function About({ text, t, href }: { text: string; t: Dictionary["
           {words.map((w, i) => (
             <Fragment key={i}>
               {i > 0 && " "}
-              <Word word={w} index={i} total={words.length} progress={progress} />
+              <Word word={w} index={i} total={words.length} progress={progress} colors={colors} />
             </Fragment>
           ))}
         </p>

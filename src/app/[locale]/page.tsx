@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import IntroHero from "@/components/intro/IntroHero";
+import PeakHero from "@/components/peak/PeakHero";
 import TrustedBrands from "@/components/TrustedBrands";
 import WhatWeDo from "@/components/WhatWeDo";
 import FeaturedProduct from "@/components/FeaturedProduct";
@@ -56,7 +56,7 @@ export default async function Home({ params }: Params) {
     <>
       <Navbar contact={site.contact} t={t.nav} {...nav} />
       <main id="main" tabIndex={-1}>
-        <IntroHero badge={site.badge} subtitle={site.subtitle} t={heroWithTitle(t.hero, site.heroTitle)} />
+        <PeakHero subtitle={site.subtitle} projectsHref={localePath(locale, "/projects")} t={heroWithTitle(t.hero, site.heroTitle)} p={t.peak} />
         <TrustedBrands heading={t.brands.heading} stackHeading={t.brands.stackHeading} />
         <FeaturedWork projects={projects} t={t.work} projectsPath={localePath(locale, "/projects")} teamBadge={t.detail.teamBadge} viewAll={t.detail.allProjects} dir={dirOf(locale)} />
         <WhatWeDo t={t.whatWeDo} />

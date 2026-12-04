@@ -64,6 +64,7 @@ const SECTION_LABELS: Record<keyof CopyTree, Record<Locale, string>> = {
   meta: { en: "Site title & description (SEO)", ar: "عنوان الموقع ووصفه (SEO)" },
   nav: { en: "Navigation", ar: "القائمة" },
   hero: { en: "Homepage hero", ar: "واجهة الصفحة الرئيسية" },
+  peak: { en: "Homepage hero: interactive cards", ar: "واجهة الصفحة: البطاقات التفاعلية" },
   brands: { en: "AI tools & technology strips", ar: "شريط أدوات الذكاء الاصطناعي والتقنيات" },
   whatWeDo: { en: "Homepage: What we do", ar: "الصفحة الرئيسية: ماذا نقدّم" },
   product: { en: "Homepage: Featured product", ar: "الصفحة الرئيسية: المنتج المميّز" },

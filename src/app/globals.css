@@ -124,7 +124,7 @@ html.lenis, html.lenis body { height: auto; }
 .manifesto .word { color: rgba(21, 25, 52, 0.5); }
 /* Reduced motion: no scroll-scrubbed reveal — the manifesto is shown fully inked (overrides the inline motion colour) */
 @media (prefers-reduced-motion: reduce) {
-  .manifesto .word { color: var(--navy) !important; }
+  .manifesto .word { color: var(--foreground) !important; }
 }
 
 /* Hero entrance (CSS, so it runs before hydration and needs no animation library) */
@@ -338,3 +338,35 @@ html.motion-paused *::after {
     mask-image: linear-gradient(90deg, transparent 0, #000 30vw);
   }
 }
+
+/* ---- Dark theme (site default). Light is the :root palette above; the hero's "Light" switch toggles it. ---- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #090b16;
+  --secondary: #10142a;
+  --foreground: #f4f7fb;
+  --muted: #9aa3bf;
+  --border: rgba(255, 255, 255, 0.12);
+  --primary: #3585d6;
+  --accent-text: #4dc1e3;
+  --ink: #f4f7fb;
+  --brand-gradient: linear-gradient(120deg, #1f4a85 0%, var(--accent) 100%);
+}
+html[data-theme="light"] { color-scheme: light; }
+body { transition: background-color 0.4s, color 0.4s; }
+/* Solid "foreground" buttons flip to a light fill in dark mode: their label must turn dark */
+html[data-theme="dark"] .bg-foreground.text-white { color: var(--background); }
+html[data-theme="dark"] .bg-foreground.text-white:hover { color: #fff; }
+html[data-theme="dark"] .border-foreground { border-color: rgba(255, 255, 255, 0.35); }
+/* Logo: the colour mark becomes the white one on dark surfaces */
+html[data-theme="dark"] img[src*="etqan-logo.png"] { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .manifesto .word { color: rgba(244, 247, 251, 0.45); }
+html[data-theme="dark"] .grain { mix-blend-mode: screen; opacity: 0.035; }
+html[data-theme="dark"] .hero-scrim::before {
+  background: radial-gradient(closest-side, rgb(9 11 22 / 0.97) 60%, rgb(9 11 22 / 0.7) 82%, transparent 100%);
+}
+html[data-theme="dark"] option { background: #151934; color: #f4f7fb; }
+html[data-theme="dark"] .prose-etqan pre { background: #151934; }
+/* Robotic-hand video heroes: the clip is a black hand on white. In dark mode it is inverted onto the page background (white hand, no white box). */
+html[data-theme="dark"] .hero-hand-video { filter: invert(1) brightness(0.92); mix-blend-mode: screen; }
+html[data-theme="dark"] .hero-hand-tint { display: none; }
