@@ -1,6 +1,7 @@
 import type { Project } from "./data";
 
-export type Pic = { src: string; width: number; height: number };
+/** `alt` is set on gallery pictures (localised caption); a cover has none, so callers fall back to the title. */
+export type Pic = { src: string; width: number; height: number; alt?: string };
 
 /**
  * How a project's pictures sit in a card, so every project looks right whatever was uploaded:

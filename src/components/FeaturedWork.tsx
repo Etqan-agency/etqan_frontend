@@ -72,7 +72,7 @@ function Card({
     <>
       {wide ? (
         <>
-          <Image src={wide.src} alt="" fill sizes="(min-width:768px) 46vw, 84vw" draggable={false} className="object-cover object-top" />
+          <Image src={wide.src} alt={project.title} fill sizes="(min-width:768px) 46vw, 84vw" draggable={false} className="object-cover object-top" />
           {/* Darken towards the text (bottom, start side) and under the top row, whatever the screenshot's colours. */}
           <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/10" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/25 to-transparent rtl:bg-gradient-to-l" />
@@ -93,7 +93,7 @@ function Card({
             <Image
               key={pic.src}
               src={pic.src}
-              alt=""
+              alt={pic.alt || project.title}
               width={pic.width}
               height={pic.height}
               sizes="20vw"
