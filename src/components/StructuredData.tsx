@@ -1,14 +1,14 @@
 import type { Contact } from "@/lib/data";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { localePath, type Locale } from "@/i18n/config";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 
 /**
- * Sitewide entity data (Organization + ProfessionalService + WebSite).
+ * Sitewide entity data (Organization + ProfessionalService + WebSite). No WebPage node here: this renders on
+ * every page, so each page describes itself (the home page adds its own WebPage, inner pages their own types).
  * Only facts shown on the site belong here — no ratings, founding year or legal name until verified.
  */
-export default function StructuredData({ contact, locale, description }: { contact: Contact; locale: Locale; description: string }) {
+export default function StructuredData({ contact, description }: { contact: Contact; description: string }) {
   const graph = [
     {
       "@type": "Organization",
@@ -61,16 +61,6 @@ export default function StructuredData({ contact, locale, description }: { conta
       name: SITE_NAME,
       publisher: { "@id": ORG_ID },
       inLanguage: ["en", "ar"],
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}${localePath(locale, "/")}#webpage`,
-      url: `${SITE_URL}${localePath(locale, "/")}`,
-      name: SITE_NAME,
-      description,
-      inLanguage: locale,
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      about: { "@id": ORG_ID },
     },
   ];
 

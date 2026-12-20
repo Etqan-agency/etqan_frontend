@@ -12,7 +12,8 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { getProjects, getServices, getSite } from "@/lib/api";
 import { getNav } from "@/lib/nav";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { dirOf, isLocale, localePath } from "@/i18n/config";
 import { getCopy, getProcessCopy, type Dictionary } from "@/i18n";
 
@@ -51,9 +52,21 @@ export default async function Home({ params }: Params) {
   if (!isLocale(locale)) notFound();
   const t = await getCopy(locale);
   const [site, services, projects, nav] = await Promise.all([getSite(locale), getServices(locale), getProjects(locale), getNav(locale, "/")]);
+  const url = `${SITE_URL}${localePath(locale, "/")}`;
+  const schema = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: t.meta.title,
+    description: t.meta.description,
+    inLanguage: locale,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Navbar contact={site.contact} t={t.nav} {...nav} />
       <main id="main" tabIndex={-1}>
         <PeakHero subtitle={site.subtitle} projectsHref={localePath(locale, "/projects")} t={heroWithTitle(t.hero, site.heroTitle)} p={t.peak} />

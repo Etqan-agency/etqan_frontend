@@ -73,7 +73,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
             __html: "try{if(localStorage.getItem('etqan_motion')==='paused')document.documentElement.classList.add('motion-paused');document.documentElement.dataset.theme=localStorage.getItem('etqan_theme')==='light'?'light':'dark'}catch(e){}",
           }}
         />
-        <StructuredData contact={site.contact} locale={locale} description={t.meta.description} />
+        <StructuredData contact={site.contact} description={t.meta.description} />
       </head>
       <body className="bg-background text-foreground">
         <a
