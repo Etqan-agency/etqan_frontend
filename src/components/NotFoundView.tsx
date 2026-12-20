@@ -8,7 +8,7 @@ import { localePath } from "@/i18n/config";
 import { useNotFoundCopy } from "@/components/NotFoundCopy";
 
 // not-found pages don't receive route params, so read the language from the URL.
-export default function NotFound() {
+export default function NotFoundView() {
   const locale = usePathname()?.startsWith("/ar") ? "ar" : "en";
   // Dashboard-edited strings from the locale layout; built-in copy if rendered outside it.
   const t = useNotFoundCopy() ?? (locale === "ar" ? ar : en).notFound;
