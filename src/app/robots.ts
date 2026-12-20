@@ -6,6 +6,5 @@ export default function robots(): MetadataRoute.Robots {
     // Search and AI-search crawlers are all welcome; only the post-conversion page is kept out.
     rules: [{ userAgent: "*", allow: "/", disallow: ["/thank-you", "/ar/thank-you"] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   };
 }
