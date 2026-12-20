@@ -16,28 +16,47 @@ export const absoluteUrl = (locale: Locale, path: string) => {
   return p === "/" ? SITE_URL : `${SITE_URL}${p}`;
 };
 
+/**
+ * True when a dashboard canonical override points somewhere other than this page itself
+ * (relative or absolute, trailing slash ignored).
+ */
+export function canonicalElsewhere(locale: Locale, path: string, canonical?: string) {
+  if (!canonical) return false;
+  const strip = (u: string) => u.replace(/\/+$/, "") || "/";
+  const target = strip(canonical.startsWith(SITE_URL) ? canonical.slice(SITE_URL.length) || "/" : canonical);
+  return target !== strip(localePath(locale, path));
+}
+
 export function pageMetadata({
-  locale, path, title, description, image, noindex, absoluteTitle, canonical,
+  locale, path, title, description, image, noindex, absoluteTitle, canonical, locales = LOCALES,
 }: {
   locale: Locale; path: string; title: string; description: string; image?: string; noindex?: boolean;
   /** Dashboard "canonical URL" override (e.g. a syndicated article); defaults to this page. */
   canonical?: string;
   /** Use the title as-is (no " | ETQAN" suffix) — for titles that already contain the brand. */
   absoluteTitle?: boolean;
+  /** Languages this page exists in (default: all). Only these get hreflang alternates. */
+  locales?: readonly Locale[];
 }): Metadata {
   const t = getDictionary(locale);
   const index = isIndexable(noindex);
+  // A page canonicalised to another URL must not also claim hreflang alternates of its own:
+  // the two signals contradict each other and search engines drop both.
+  const elsewhere = canonicalElsewhere(locale, path, canonical);
   return {
     metadataBase: new URL(SITE_URL),
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: canonical || localePath(locale, path), languages: languageAlternates(path) },
+    alternates: {
+      canonical: canonical || localePath(locale, path),
+      ...(elsewhere ? {} : { languages: languageAlternates(path, locales) }),
+    },
     openGraph: {
       title,
       description,
       url: localePath(locale, path),
       locale: t.meta.ogLocale,
-      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => getDictionary(l).meta.ogLocale),
+      alternateLocale: locales.filter((l) => l !== locale).map((l) => getDictionary(l).meta.ogLocale),
       type: "website",
       ...(image ? { images: [{ url: image }] } : {}),
     },

@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/config";
+import { LOCALES, type Locale } from "@/i18n/config";
 import {
   GALLERY_ALT_AR, PLATFORM_AR, PROJECTS, PROJECTS_AR, PROJECT_SERVICES, SERVICES, SERVICES_AR, SITE, SITE_AR, canonicalServiceSlug, whatsappLink,
   type Faq, type Project, type Result, type Seo, type Service, type SiteContent,
@@ -356,6 +356,25 @@ export async function getPost(slug: string, locale: Locale = "en"): Promise<Post
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`[api] blog/${slug}: HTTP ${res.status}`);
   return mapPost((await res.json()) as ApiPost, locale);
+}
+
+/**
+ * The languages a post is written in (title and body present), for hreflang and the language switch.
+ * Same request as `getPost`, so Next's fetch cache serves it without another round trip.
+ */
+export async function getPostLocales(slug: string): Promise<Locale[]> {
+  if (!API_URL) return [...LOCALES];
+  try {
+    const res = await fetch(`${API_URL}/blog/${encodeURIComponent(slug)}/`, { signal: AbortSignal.timeout(10_000), next: { revalidate: REVALIDATE, tags: [API_CACHE_TAG] } });
+    if (res.ok) {
+      const post = (await res.json()) as ApiPost;
+      return LOCALES.filter((l) => mapPost(post, l) !== null);
+    }
+  } catch {
+    // fall through
+  }
+  // Unknown (API hiccup): keep listing every language rather than dropping hreflang from a live page.
+  return [...LOCALES];
 }
 
 /** An author's profile and published posts; null when the author doesn't exist (or is hidden). */

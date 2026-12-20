@@ -13,11 +13,14 @@ export function localePath(locale: Locale, path = "/"): string {
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
 
-/** hreflang map for a path, for `alternates.languages`. */
-export function languageAlternates(path = "/") {
-  return {
-    en: localePath("en", path),
-    ar: localePath("ar", path),
-    "x-default": localePath("en", path),
-  };
+/**
+ * hreflang map for a path, for `alternates.languages`. Pass `locales` when the page doesn't exist in every
+ * language (e.g. an article written only in Arabic): only those languages are listed, so no alternate points
+ * at a 404. x-default is the English page, and is left out when there is no English version.
+ */
+export function languageAlternates(path = "/", locales: readonly Locale[] = LOCALES) {
+  const map: Partial<Record<Locale | "x-default", string>> = {};
+  for (const l of locales) map[l] = localePath(l, path);
+  if (locales.includes("en")) map["x-default"] = localePath("en", path);
+  return map;
 }

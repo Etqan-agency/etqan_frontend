@@ -6,7 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import InnerPage from "@/components/detail/InnerPage";
 import Breadcrumbs from "@/components/detail/Breadcrumbs";
-import { getPost, getPosts } from "@/lib/api";
+import { getPost, getPostLocales, getPosts } from "@/lib/api";
 import { redirectOrNotFound } from "@/lib/redirects";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -26,7 +26,7 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const post = await getPost(slug, locale);
+  const [post, locales] = await Promise.all([getPost(slug, locale), getPostLocales(slug)]);
   if (!post) return {};
   const meta = pageMetadata({
     locale,
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     image: post.seo?.ogImage || post.cover,
     noindex: post.seo?.noindex,
     canonical: post.seo?.canonicalUrl,
+    locales,
   });
   return {
     ...meta,
@@ -47,7 +48,7 @@ export default async function BlogPostPage({ params }: Params) {
   const { locale: raw, slug } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
-  const [post, all] = await Promise.all([getPost(slug, locale), getPosts(locale)]);
+  const [post, all, locales] = await Promise.all([getPost(slug, locale), getPosts(locale), getPostLocales(slug)]);
   if (!post) return redirectOrNotFound(locale, `/blog/${slug}`);
 
   const t = await getCopy(locale);
@@ -85,7 +86,7 @@ export default async function BlogPostPage({ params }: Params) {
   };
 
   return (
-    <InnerPage locale={locale} path={path}>
+    <InnerPage locale={locale} path={path} locales={locales}>
       <article>
         <header className="px-6 pb-12 pt-16 md:px-10 md:pt-24">
           <div className="mx-auto max-w-3xl">

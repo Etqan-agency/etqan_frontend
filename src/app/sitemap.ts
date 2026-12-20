@@ -1,11 +1,22 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { API_CACHE_TAG, API_URL, BLOG_MIN_POSTS, getPosts, getProjects, getServices } from "@/lib/api";
-import { absoluteUrl, isIndexable, NOINDEX_SITE } from "@/lib/seo";
+import { absoluteUrl, canonicalElsewhere, isIndexable, NOINDEX_SITE } from "@/lib/seo";
 
 export const revalidate = 3600;
 
 type Entry = { path: string; priority: number; lastModified?: string; locales?: Locale[] };
+
+/**
+ * lastmod for pages whose copy lives in the code (home, about, tools, legal…). A fixed date, bumped by hand
+ * when that copy really changes: stamping "now" on every regenerate makes search engines distrust lastmod
+ * site-wide, including the accurate dates of services, projects and posts.
+ */
+const STATIC_LASTMOD = "2026-12-21";
+
+/** The most recent of some ISO dates (and the static date), for index pages listing dated items. */
+const latest = (dates: (string | undefined)[]) =>
+  [STATIC_LASTMOD, ...dates].filter((d): d is string => !!d).reduce((a, b) => (new Date(b) > new Date(a) ? b : a));
 
 /**
  * Every indexable page, one entry per language with hreflang alternates. Pages flagged noindex
@@ -17,8 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const entries: Entry[] = [
     { path: "/", priority: 1 },
-    { path: "/services", priority: 0.9 },
-    { path: "/projects", priority: 0.8 },
+    { path: "/services", priority: 0.9, lastModified: latest(services.map((s) => s.updatedAt)) },
+    { path: "/projects", priority: 0.8, lastModified: latest(projects.map((p) => p.updatedAt)) },
     { path: "/about", priority: 0.7 },
     { path: "/contact", priority: 0.8 },
     { path: "/tools", priority: 0.7 },
@@ -29,12 +40,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...services.filter((s) => isIndexable(s.seo?.noindex)).map((s) => ({ path: `/services/${s.slug}`, priority: 0.9, lastModified: s.updatedAt })),
     ...projects.filter((p) => isIndexable(p.seo?.noindex)).map((p) => ({ path: `/projects/${p.id}`, priority: 0.7, lastModified: p.updatedAt })),
   ];
-  if (postsEn.length >= BLOG_MIN_POSTS || postsAr.length >= BLOG_MIN_POSTS) entries.push({ path: "/blog", priority: 0.6 });
+  if (postsEn.length >= BLOG_MIN_POSTS || postsAr.length >= BLOG_MIN_POSTS) {
+    entries.push({ path: "/blog", priority: 0.6, lastModified: latest([...postsEn, ...postsAr].map((p) => p.updatedAt)) });
+  }
 
   // Articles exist per language only when written in that language.
   const bySlug = new Map<string, { locales: Locale[]; lastModified?: string }>();
   for (const [locale, posts] of [["en", postsEn], ["ar", postsAr]] as const) {
-    for (const p of posts.filter((x) => isIndexable(x.seo?.noindex))) {
+    // A post canonicalised to another URL (dashboard override) isn't advertised as a page of its own.
+    for (const p of posts.filter((x) => isIndexable(x.seo?.noindex) && !canonicalElsewhere(locale, `/blog/${x.slug}`, x.seo?.canonicalUrl))) {
       const e = bySlug.get(p.slug) ?? { locales: [], lastModified: p.updatedAt };
       e.locales.push(locale);
       bySlug.set(p.slug, e);
@@ -48,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return entries.flatMap(({ path, priority, lastModified, locales = [...LOCALES] }) =>
     locales.map((locale) => ({
       url: absoluteUrl(locale, path),
-      lastModified: lastModified ? new Date(lastModified) : new Date(),
+      lastModified: new Date(lastModified || STATIC_LASTMOD),
       changeFrequency: "weekly" as const,
       priority,
       alternates: { languages: Object.fromEntries(locales.map((l) => [l, absoluteUrl(l, path)])) },
