@@ -3,7 +3,7 @@ const en = {
   meta: {
     title: "Custom ERP & CRM Software Development in Egypt | ETQAN",
     description:
-      "ETQAN builds custom ERP and CRM systems for companies in Egypt: sales, inventory, accounts and customer follow-up in one system, linked to your store and WhatsApp.",
+      "ETQAN builds custom ERP and CRM systems for companies in Egypt: sales, inventory, accounts and customers in one system, linked to your store and WhatsApp.",
     /** Official one-line entity statement (docs/seo-geo/20 §1.2): Organization schema and profiles. */
     entity:
       "ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and the Gulf.",
