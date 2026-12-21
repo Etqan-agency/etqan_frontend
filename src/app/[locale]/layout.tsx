@@ -9,7 +9,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import ContactBar from "@/components/ContactBar";
 import { NotFoundCopyProvider } from "@/components/NotFoundCopy";
 import { getSite } from "@/lib/api";
-import { GTM_ID, SITE_NAME, SITE_URL, siteVerification } from "@/lib/site";
+import { CLARITY_ID, GTM_ID, SITE_NAME, SITE_URL, siteVerification } from "@/lib/site";
 import { LOCALES, dirOf, isLocale, languageAlternates, localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getCopy } from "@/i18n";
 import "../globals.css";
@@ -96,7 +96,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
         </SmoothScroll>
         <ContactBar contact={site.contact} t={t.contactBar} />
         <Tracking />
-        {GTM_ID && <ConsentBanner t={t.consent} />}
+        {(GTM_ID || CLARITY_ID) && <ConsentBanner t={t.consent} />}
         <div className="grain" aria-hidden />
       </body>
     </html>

@@ -8,6 +8,8 @@ export const SITE_DESCRIPTION =
 
 /** Optional integrations — each is off until its env var is set. */
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+/** Microsoft Clarity project id; loaded by ConsentBanner only after analytics consent, never on noindex deployments. */
+export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() ?? "";
 
 /**
  * Search-console ownership tags (Google Search Console, Bing Webmaster Tools, Yandex Webmaster), for
