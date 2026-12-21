@@ -79,7 +79,7 @@ export const SITE: SiteContent = {
     address: "6th October, Giza, Egypt",
     // Official profiles; the dashboard's Settings → Social links override these when set.
     socials: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/etqan-agency-a26111403" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/etqanpp/" },
       { label: "Instagram", href: "https://www.instagram.com/etqan_plusplus1" },
       { label: "Facebook", href: "https://www.facebook.com/share/1Dbejimf3F/" },
     ],
