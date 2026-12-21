@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { Dictionary } from "@/i18n";
 
-/** Homepage "Featured Product": ETQAN's own AI product line, with a link to the projects page. */
+/** Homepage "Our product": Etqan Tutor, the ready academy management system ETQAN builds and runs. */
 export default function FeaturedProduct({ t, href }: { t: Dictionary["product"]; href: string }) {
   return (
     <section id="product" className="border-t border-border px-6 py-24 md:px-10 md:py-40">

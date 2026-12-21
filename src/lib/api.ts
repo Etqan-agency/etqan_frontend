@@ -137,6 +137,8 @@ function mapService(s: ApiService, i: number, locale: Locale): Service {
   if (locale !== "ar") return base;
   return {
     ...base,
+    // meta_title / meta_description are English-only fields: the Arabic page uses its own title and summary.
+    seo: { ...base.seo, metaTitle: undefined, metaDescription: undefined },
     title: pick(s.title_ar, s.title),
     description: pick(s.short_description_ar, s.short_description),
     tags: pickList(s.features_ar, s.features),

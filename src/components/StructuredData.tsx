@@ -8,22 +8,25 @@ const ORG_ID = `${SITE_URL}/#organization`;
  * every page, so each page describes itself (the home page adds its own WebPage, inner pages their own types).
  * Only facts shown on the site belong here — no ratings, founding year or legal name until verified.
  */
+/** `description`: the page language's official one-line entity statement (dictionary `meta.entity`). */
 export default function StructuredData({ contact, description }: { contact: Contact; description: string }) {
   const graph = [
     {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
-      alternateName: ["ETQAN Agency", "إتقان", "وكالة إتقان"],
+      alternateName: ["ETQAN++", "إتقان", "Etqan", "etqanpp"],
       url: SITE_URL,
       logo: `${SITE_URL}/brand/etqan-logo.png`,
       description,
       email: contact.email,
       telephone: contact.phone.replace(/\s/g, ""),
       sameAs: contact.socials.map((s) => s.href),
+      // The services ETQAN offers, ERP/CRM first (docs/seo-geo/20 §2.2). AI is a capability inside them, not a line here.
       knowsAbout: [
-        "Web development", "Mobile app development", "Custom software development",
-        "E-commerce development", "UI/UX design", "Business automation", "Software integrations",
+        "Custom ERP systems", "Custom CRM systems", "Inventory and sales systems", "WhatsApp Business Platform integration",
+        "Online store and inventory integration", "API integrations", "Business process automation",
+        "Web application development", "Mobile app development", "Arabic and RTL user interfaces", "Academy management software",
       ],
     },
     {

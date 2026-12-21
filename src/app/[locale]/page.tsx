@@ -73,7 +73,7 @@ export default async function Home({ params }: Params) {
         <TrustedBrands heading={t.brands.heading} stackHeading={t.brands.stackHeading} />
         <FeaturedWork projects={projects} t={t.work} projectsPath={localePath(locale, "/projects")} teamBadge={t.detail.teamBadge} viewAll={t.detail.allProjects} dir={dirOf(locale)} />
         <WhatWeDo t={t.whatWeDo} />
-        <FeaturedProduct t={t.product} href={localePath(locale, "/projects")} />
+        <FeaturedProduct t={t.product} href={localePath(locale, "/projects/etqan-tutor")} />
         <About text={site.about} t={t.about} href={localePath(locale, "/about")} />
         <Process items={await getProcessCopy(locale)} t={t.process} intro={t.process.intro} />
         <Contact contact={site.contact} services={services.map((s) => ({ slug: s.slug, title: s.title }))} t={t.contact} form={t.form} />

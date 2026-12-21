@@ -4,30 +4,34 @@ import { SITE_URL } from "@/lib/site";
 // so this is served at /llms.txt as-is. Facts only: no prices, client claims or superlatives.
 export const dynamic = "force-static";
 
-const BODY = `# ETQAN (إتقان)
+const BODY = `# ETQAN++ (Etqan, إتقان)
 
-> ETQAN is a software development company based in Egypt (6th of October City, Giza), serving businesses in Egypt and the Gulf. It designs and builds custom software, business systems and web and mobile apps, in Arabic and English.
+> ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and the Gulf.
+
+ETQAN++ is a software development company based in 6th of October City, Giza, Egypt. It builds custom business software for small and mid-sized companies: ERP systems for sales, inventory, purchasing and accounts; CRM systems for customers, quotations and follow-up; and integrations that connect online stores, inventory, WhatsApp and third-party APIs in one system. Where it genuinely saves time, AI capabilities such as summarising a customer conversation are added inside the system, with an employee reviewing the result. Projects start with one module and grow in phases. The team works in Arabic and English.
 
 ## Services
 
-- Custom software development, including ERP and CRM business systems built around how a company works
-- Integrations: online stores, inventory, WhatsApp and third-party APIs
+- Custom ERP systems: sales, inventory and warehouses, purchasing, suppliers, accounts and cash in one system (Arabic: نظام ERP مخصص، برنامج مخازن ومبيعات)
+- Custom CRM systems: customer records, sales stages, quotations and follow-up, linked to WhatsApp (Arabic: برنامج CRM لمتابعة العملاء)
+- Integrations: online stores (Shopify, WooCommerce, Salla, Zid), inventory, WhatsApp Business Platform and third-party APIs
 - Business process automation
-- Web development
-- Mobile app development (iOS and Android)
-- SaaS products
+- Web development and mobile app development (iOS and Android), Arabic first
+- UI/UX design for business systems, websites and apps
 
 ## Product
 
-- Etqan Tutor: a platform for running online Quran academies (students, teachers, live lessons, payments and parent reports): ${SITE_URL}/projects/etqan-tutor
+- Etqan Tutor: academy management software (subscriptions, sessions, attendance, invoices, teacher payroll and parent reports), built and run by ETQAN; the online academy Qalamy runs on it: ${SITE_URL}/projects/etqan-tutor
 
 ## Key pages
 
 - Home (English): ${SITE_URL}/
 - Home (Arabic): ${SITE_URL}/ar
+- Custom ERP & CRM systems: ${SITE_URL}/services/custom-software-development
+- Custom ERP & CRM systems (Arabic): ${SITE_URL}/ar/services/custom-software-development
 - Services: ${SITE_URL}/services
-- Custom software development: ${SITE_URL}/services/custom-software-development
 - Projects: ${SITE_URL}/projects
+- About: ${SITE_URL}/about
 - Blog: ${SITE_URL}/blog
 - Blog (Arabic): ${SITE_URL}/ar/blog
 - Contact: ${SITE_URL}/contact

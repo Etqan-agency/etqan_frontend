@@ -67,11 +67,11 @@ export type Project = {
 export const whatsappLink = (phone: string) => `https://wa.me/${phone.replace(/\D/g, "")}`;
 
 export const SITE: SiteContent = {
-  badge: "ETQAN means mastery",
+  badge: "ETQAN++ · Software company in Egypt",
   subtitle:
-    "We build AI-powered products and production-ready systems that solve real business problems. We turn complex workflows into intelligent, reliable, and scalable solutions designed for real-world adoption.",
+    "ETQAN builds custom ERP and CRM systems for companies in Egypt: sales, inventory, purchasing, accounts and customer follow-up in one system, connected to your online store and WhatsApp. We start with one module and grow it in phases.",
   about:
-    "Etqan means mastery — and it is how we work. Engineers and designers under one roof, building websites, apps and business software that perform, from the first idea to long-term support.",
+    "Etqan means mastery, and it is how we build. We are a software company in 6th of October City, Giza, building custom ERP and CRM systems, store, inventory and WhatsApp integrations, and the web and mobile apps around them, from the first session to long-term support.",
   contact: {
     email: "admin@etqanpp.com",
     phone: "+20 150 585 8198",
@@ -89,35 +89,35 @@ export const SITE: SiteContent = {
 export const SERVICES: Service[] = [
   {
     id: "01",
-    title: "Web Development",
-    description: "High-performance websites and web platforms built on modern stacks — fast, secure, SEO-ready and easy for your team to manage.",
-    tags: ["Next.js & React", "E-commerce", "CMS"],
-    slug: "web-development",
-    longDescription: "Your website is often the first place a customer decides whether to trust you. We build fast, secure websites and web platforms — company sites, e-commerce stores, customer portals and SaaS products — on modern stacks like Next.js and React, with a content management system your team can use without a developer.\n\nEvery build is SEO-ready from day one: clean URLs, structured data, fast load times on mobile networks and bilingual Arabic/English support with proper right-to-left layouts. Every site also ships with analytics and conversion tracking set up, so you can see which pages bring in leads.",
+    title: "Custom ERP & CRM Systems",
+    description: "Custom ERP and CRM systems built around how your company works: sales, inventory, purchasing, accounts and customer follow-up, connected to your store and WhatsApp.",
+    tags: ["Custom ERP", "Custom CRM", "Inventory & sales", "Store & WhatsApp integration", "Automation", "Reports & permissions"],
+    slug: "custom-software-development",
+    longDescription: "ETQAN is a software company in 6th of October City, Giza, that builds custom ERP and CRM systems for companies in Egypt: ERP systems for sales, inventory, purchasing and accounts, CRM systems for following up customers and quotations, and integrations that connect your online store to your inventory and WhatsApp. The system is built around how your company actually works. We start with the part that matters most and grow it in phases.\n\nYou need a custom system when spreadsheets and scattered tools start slowing you down: the same data in several places, stock that does not match sales, customers lost between chats, and reports that take days to prepare. If an off-the-shelf product covers most of what you need, we will tell you so. Custom software makes sense when the way you work is what sets you apart and ready-made templates do not fit it.\n\nERP systems for running the business: one system for sales and quotations, inventory across multiple warehouses, purchasing and suppliers, and accounts, expenses and cash, with permissions for each employee and a dashboard that shows the owner today's numbers. You can start with one module, such as an inventory and sales system, and add the rest when you need them.\n\nCRM systems for customers and sales: one record per customer, clear sales stages, quotations, tasks and follow-up reminders, and reports on where every deal stands. The CRM can connect to WhatsApp through the WhatsApp Business Platform via one of its providers, so customer conversations stay linked to their records instead of getting lost on staff phones.\n\nStore, inventory and WhatsApp integration: orders from the website, WhatsApp and the branch collected in one system, stock updated with every sale, and order confirmations and status updates sent to the customer on WhatsApp. We connect platforms such as Shopify, WooCommerce, Salla and Zid through their official APIs, and shipping companies where they allow it.\n\nIntegrations and automation: we connect the system to the tools you already use, such as payment gateways, email and website forms, and automate repetitive work like data entry, recurring reports and notifications. Where it genuinely helps, we add AI capabilities inside the system, such as summarising a customer conversation or sorting incoming messages, with an employee reviewing the result and making the decision.\n\nHow we work: we start with a session to understand and document your operations, agree the scope of the first phase, design screens you can try before any code is written, and build in short phases that you test with real data. Then we move your data from your current spreadsheets, train your team and keep supporting and improving the system after launch.\n\nTechnology: fast web interfaces in Next.js and React that work on desktop and mobile, a back end in Django or Node.js, a PostgreSQL database, and cloud hosting with backups and an activity log that shows who did what and when. The system supports Arabic and English with a proper right-to-left interface.\n\nWhat drives timeline and cost: the number of modules, the number of integrations with other systems, how much data needs to be moved, and the number of branches and users. That is why we agree the scope with you first, propose a clear first phase, and plan the next phases around what your business needs.",
   },
   {
     id: "02",
-    title: "Mobile Apps",
-    description: "Native-quality iOS and Android apps with one codebase, designed around your users and engineered to scale with your business.",
-    tags: ["iOS & Android", "Flutter", "React Native"],
-    slug: "mobile-app-development",
-    longDescription: "We build iOS and Android apps from one codebase with React Native and Flutter, so you launch on both stores faster and maintain one product instead of two. Our team has shipped production apps with push notifications, offline-friendly local storage, deep linking, media uploads and smooth animations — including an app used by 60,000+ people.\n\nWe handle the whole journey: UX and interface design, the app itself, the backend and APIs it needs, and store submission and launch. Arabic and English are supported from the start, with interfaces designed for right-to-left reading.",
+    title: "Web Development",
+    description: "Company websites, online stores and customer portals, Arabic first and fast, that can connect to your ERP, CRM or inventory system when you need it.",
+    tags: ["Next.js & React", "E-commerce", "CMS"],
+    slug: "web-development",
+    longDescription: "ETQAN builds company websites, online stores, web platforms and dashboards for businesses in Egypt and the Gulf, using modern technology such as Next.js and React. Every site we build is fast and secure, supports Arabic and English with a proper right-to-left design, and comes with a content management system your team can use without a developer.\n\nWhat we build: a company website that explains your services and collects enquiries, an online store with a catalogue, cart and online payment, a web platform or customer portal with accounts and permissions, and internal dashboards for managing data and orders.\n\nArabic first: we design the Arabic version as the foundation, not as a translation, with clear Arabic fonts, a right-to-left layout and copy that reads naturally, plus a linked English version for search engines.\n\nPerformance and SEO: clean URLs, structured data, a title and description for every page, good load times on mobile networks, and a sitemap that updates itself. We also set up analytics and conversion tracking so you can see which pages bring you customers.\n\nContent management: a simple dashboard where your team adds pages, articles, products and images and edits the search titles and descriptions, in Arabic and English.\n\nIf what you really need is a system to manage orders, inventory or customers rather than a website, our custom software service is the better fit, and it can be connected to your website later.\n\nWhat drives timeline and cost: the number and type of pages, the languages, features such as payment and accounts, integrations with other systems, and moving your existing content. We agree the scope with you first, build in clear phases, and keep supporting and updating the site after launch.",
   },
   {
     id: "03",
-    title: "Custom Software",
-    description: "ERP, CRM and internal systems tailored to how you actually work — automating operations and connecting every department.",
-    tags: ["ERP & CRM", "Integrations", "Cloud & DevOps"],
-    slug: "custom-software-development",
-    longDescription: "When spreadsheets and off-the-shelf tools stop keeping up, custom software fits the way your business actually works. We build dashboards, admin panels, internal tools, ERP and CRM-style systems, and the integrations that connect them to your store, payment gateway, suppliers and accounting.\n\nA large part of this work is business automation: replacing repetitive manual steps — order processing, data entry, status updates, reporting — with reliable workflows. Our team has built automation platforms that move orders between stores and suppliers at scale, with complex data flows across external APIs.",
+    title: "Mobile App Development",
+    description: "iOS and Android apps from one codebase, Arabic first and connected to your system and dashboard, from the first screens to the store launch.",
+    tags: ["iOS & Android", "Flutter", "React Native"],
+    slug: "mobile-app-development",
+    longDescription: "We build iOS and Android apps from a single codebase with Flutter or React Native, so you launch on both stores and maintain one product instead of two. We handle the whole journey: user experience design, the app itself, the back end and dashboard that run it, and publishing on the App Store and Google Play.\n\nWhen you need an app: when your customers use your service often, when you need instant notifications, or when some features must work offline. If usage is occasional, a fast website or a web app (PWA) may be enough, and we will tell you so before we start.\n\nWhat the app includes: sign-in and accounts, notifications, local storage, deep links, image and file uploads, and in-app payment where needed, connected to your system or dashboard through APIs.\n\nArabic first: right-to-left interfaces, clear Arabic fonts and English support from day one, so you do not need a redesign when you expand into a new market.\n\nFlutter or React Native: both build one app for both platforms. We choose between them based on the kind of app, the features it needs and how it will grow after launch, and we explain the choice.\n\nLaunch and after: we prepare the store accounts, the store listing and the review requirements, then monitor performance and crashes and ship updates.\n\nWhat drives timeline and cost: the number of screens and features, the back end and dashboard, and integrations with other systems. We agree the scope with you first, start with a focused first version and add features in phases.",
   },
   {
     id: "04",
     title: "UI/UX & Branding",
-    description: "Brand identities and product interfaces crafted with intent — from logo and visual language to complete design systems.",
+    description: "Arabic-first interfaces for business systems, websites and apps, plus visual identities and design systems your developers can build from.",
     tags: ["Brand Identity", "UI/UX", "Design Systems"],
     slug: "ui-ux-design-branding",
-    longDescription: "Good design makes a product easy to use and a brand easy to remember. We create brand identities — logo, colour, typography and visual language — and design the interfaces of websites and apps around how your customers actually behave.\n\nWe design Arabic-first and bilingual interfaces properly: right-to-left layouts, Arabic typography and content that reads naturally, not a mirrored English design. Designs are delivered as reusable design systems, so your product stays consistent as it grows.",
+    longDescription: "ETQAN designs interfaces for websites, apps and business systems, and visual identities for companies, Arabic first. The goal is a product that is easy to use and a brand that is easy to remember, both based on how your customers actually behave rather than on taste alone.\n\nUser experience and interface design: we start by understanding your users and their journey, map the screens, build an interactive prototype you can try before any code is written, and hand over a final design ready for development.\n\nArabic done properly: a right-to-left layout, readable Arabic fonts, and numbers and text that display correctly, not a mirrored copy of the English design.\n\nDashboards and business systems: we design the screens of internal systems such as ERP and CRM so staff find what they need quickly, with clear tables, filters, short input forms and understandable permissions.\n\nVisual identity: logo, colours, typography, visual language and a guide for using them, so your brand looks consistent across your website, app and social channels.\n\nDesign systems: reusable components and clear rules for colour, spacing and type, so your product stays consistent as it grows and is easy for developers to build.",
   },
 ];
 
@@ -382,10 +382,10 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://www.etqanpp.com/",
     summary:
       "ETQAN's own bilingual website and the content dashboard behind it — the site you are on.",
-    industry: "Software & AI studio",
+    industry: "Software development · Business systems",
     country: "Egypt",
     challenge: "Companies need one team for the website, the app and the system behind them.",
-    solution: "ETQAN is the software and AI studio founded in Giza, Egypt. It builds websites, iOS and Android apps and custom software such as ERP and CRM systems for companies in Egypt and the Gulf, from first idea to launch and support.\n\nIts own site, built in Next.js on a Django back end, is bilingual and edited by the team from a custom admin CMS. Every project follows six steps, from discovery to launch, then support that keeps going.",
+    solution: "The ETQAN website is the bilingual site of ETQAN (ETQAN++), a software company founded in Giza, Egypt, that builds custom business systems such as ERP and CRM, integrations, and web and mobile apps. ETQAN designed and built it in-house.\n\nThe team edits every service, project and article from a custom admin dashboard, and changes reach the live site within seconds. Every ETQAN project follows six steps, from discovery to launch, then ongoing support.",
     features: [
       "Arabic and English, right to left and left to right",
       "Services, portfolio, blog and contact, edited from a custom dashboard",
@@ -425,9 +425,9 @@ export const LEGACY_SERVICE_SLUGS: Record<string, string> = {
 export const canonicalServiceSlug = (slug: string) => LEGACY_SERVICE_SLUGS[slug] ?? slug;
 
 export const PROCESS: TimelineItem[] = [
-  { date: "01", title: "Assess", subtitle: "Understand the problem. Define the opportunity.", description: "We analyze existing workflows, business objectives, data readiness, operational challenges, and success metrics. Before building anything, we identify where AI can create real value." },
-  { date: "02", title: "Build", subtitle: "Design, develop, integrate, and evaluate.", description: "We build the product or system around real operational needs — AI engineering, software development, integrations, testing, evaluation, and the implementation of appropriate safeguards." },
-  { date: "03", title: "Scale", subtitle: "Monitor, improve, and evolve.", description: "We continuously evaluate system performance, improve reliability, and adapt solutions as business needs evolve — so they remain useful, efficient, and dependable over time." },
+  { date: "01", title: "Assess", subtitle: "Understand how you work. Pick the first module.", description: "We map how your company runs today: sales, stock, purchasing, accounts and customer follow-up, and the spreadsheets and tools behind them. Then we agree which module to build first and what it must do." },
+  { date: "02", title: "Build", subtitle: "Design, build, test with real data.", description: "We design screens you can try before any code is written, build the first module in short phases, test it with your real data, move your data over and train your team." },
+  { date: "03", title: "Scale", subtitle: "Add modules. Connect. Improve.", description: "We add modules, integrations with your store and WhatsApp, and automation as the business needs them, and keep supporting and improving the system after launch." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -435,39 +435,39 @@ export const PROCESS: TimelineItem[] = [
 /* ------------------------------------------------------------------ */
 
 export const SITE_AR: SiteContent = {
-  badge: "صُنع بإتقان",
+  badge: "إتقان (ETQAN++) · شركة برمجيات في مصر",
   subtitle:
-    "نبني منتجات مدعومة بالذكاء الاصطناعي وأنظمة جاهزة للإنتاج تحلّ مشكلات أعمال حقيقية، ونحوّل سير العمل المعقّد إلى حلول ذكية وموثوقة وقابلة للتوسّع، مصمّمة للاستخدام الفعلي.",
+    "تبني إتقان أنظمة ERP وCRM مخصصة للشركات في مصر: المبيعات والمخازن والمشتريات والحسابات ومتابعة العملاء في نظام واحد، مربوط بمتجرك الإلكتروني والواتساب. نبدأ بموديول واحد ثم نتوسع على مراحل.",
   about:
-    "إتقان تعني الإحكام في العمل — وهكذا نعمل. مهندسون ومصممون تحت سقف واحد، نبني مواقع وتطبيقات وأنظمة أعمال تؤدي بكفاءة، من الفكرة الأولى حتى الدعم المستمر.",
+    "إتقان تعني الإحكام في العمل، وهكذا نبني. نحن شركة برمجيات في مدينة السادس من أكتوبر بالجيزة، نبني أنظمة ERP وCRM مخصصة، ونربطها بالمتجر والمخزون والواتساب، ونطوّر تطبيقات الويب والموبايل المرتبطة بها، من أول جلسة لفهم عملك حتى الدعم المستمر.",
   contact: { ...SITE.contact, address: "السادس من أكتوبر، الجيزة، مصر" },
 };
 
 /** Keyed by service slug so API services can pick up an Arabic fallback. */
 export const SERVICES_AR: Record<string, Pick<Service, "title" | "description" | "tags" | "longDescription">> = {
+  "custom-software-development": {
+    title: "برمجة أنظمة ERP وCRM مخصصة للشركات في مصر",
+    description: "نبني أنظمة ERP وCRM مخصصة لشركتك في مصر: المبيعات والمخازن والمشتريات والحسابات ومتابعة العملاء في نظام واحد مربوط بالمتجر والواتساب. نبدأ بموديول واحد.",
+    tags: ["نظام ERP مخصص لإدارة الشركة", "برنامج CRM لمتابعة العملاء", "برنامج مخازن ومبيعات ومشتريات", "ربط المتجر والمخزون والواتساب", "ربط الأنظمة وأتمتة المهام", "تقارير وصلاحيات وسجل للعمليات"],
+    longDescription: "إتقان شركة برمجيات في مدينة السادس من أكتوبر بالجيزة، تبني أنظمة ERP وCRM مخصصة للشركات في مصر: نظام ERP لإدارة المبيعات والمخازن والمشتريات والحسابات، وبرنامج CRM لمتابعة العملاء وعروض الأسعار، وربط المتجر الإلكتروني بالمخزون والواتساب. يُبنى النظام على طريقة عمل شركتك الفعلية، ونبدأ معك بالجزء الأهم ثم نتوسع على مراحل.\n\nتحتاج نظاماً مخصصاً (سيستم خاص بشركتك) عندما تصبح جداول Excel والأدوات المتفرقة عبئاً: بيانات مكررة في أكثر من مكان، ومخزون لا يطابق المبيعات، وعملاء تضيع متابعتهم بين المحادثات، وتقارير تحتاج أياماً لتجهيزها. وإذا كان برنامج جاهز يغطي معظم احتياجك، فسننصحك به بصراحة؛ فالنظام المخصص مناسب حين تكون طريقة عملك هي ما يميزك ولا تناسبها القوالب الجاهزة.\n\nأنظمة ERP لإدارة الأعمال: نظام واحد يجمع المبيعات وعروض الأسعار، والمخزون والمخازن المتعددة، والمشتريات والموردين، والحسابات والمصروفات والخزينة، مع صلاحيات لكل موظف ولوحة متابعة تعرض أرقام اليوم لصاحب العمل. يمكنك البدء بموديول واحد، مثل برنامج المخازن والمبيعات (سيستم مخازن)، ثم إضافة باقي الأقسام حين تحتاجها.\n\nبرنامج CRM لمتابعة العملاء والمبيعات: ملف واحد لكل عميل، ومراحل بيع واضحة، وعروض أسعار ومهام وتذكيرات بالمتابعة، وتقارير توضح حالة كل فرصة بيع. ويمكن ربط النظام بالواتساب عبر WhatsApp Business Platform من خلال أحد مزوّديها، لتبقى محادثات العملاء مرتبطة بملفاتهم بدل أن تضيع في هواتف الموظفين.\n\nربط المتجر والمخزون والواتساب: تجميع الطلبات من الموقع والواتساب والفرع في نظام واحد، ومزامنة المخزون مع كل عملية بيع، وإرسال رسائل تأكيد الطلب وحالته للعميل على الواتساب. ونربط النظام بمنصات مثل Shopify وWooCommerce وسلة وزد عبر واجهاتها البرمجية الرسمية، وبشركات الشحن حين تتيح ذلك.\n\nالربط والأتمتة: نربط النظام بالأدوات التي تستخدمها اليوم، مثل بوابات الدفع والبريد ونماذج الموقع، ونؤتمت المهام المتكررة كإدخال البيانات والتقارير الدورية والإشعارات. وحين يفيد ذلك فعلاً، نضيف قدرات الذكاء الاصطناعي داخل النظام، مثل تلخيص محادثة العميل أو تصنيف الرسائل الواردة، على أن يراجع الموظف النتيجة ويتخذ القرار.\n\nطريقة العمل: نبدأ بجلسة لفهم عملياتك وتوثيقها، ثم نحدد نطاق المرحلة الأولى، ونصمم واجهات يمكنك تجربتها قبل البرمجة، ونبني على مراحل قصيرة تختبرها ببيانات حقيقية. بعد ذلك ننقل بياناتك من الجداول الحالية، وندرّب فريقك، ونواصل الدعم والتطوير بعد التشغيل.\n\nالتقنيات: واجهات ويب سريعة بـ Next.js وReact تعمل على الكمبيوتر والموبايل، وخادم مبني بـ Django أو Node.js، وقاعدة بيانات PostgreSQL، واستضافة سحابية مع نسخ احتياطي وسجل للعمليات يوضح من فعل ماذا ومتى. ويدعم النظام العربية والإنجليزية بواجهة مصممة من اليمين إلى اليسار.\n\nما الذي يحدد المدة والتكلفة: عدد الموديولات، وعدد التكاملات مع الأنظمة الأخرى، وحجم البيانات المطلوب نقلها، وعدد الفروع والمستخدمين. لذلك نحدد النطاق معك أولاً، ونقترح مرحلة أولى واضحة، ثم نخطط للمراحل التالية حسب ما يحتاجه عملك.",
+  },
   "web-development": {
-    longDescription: "موقعك الإلكتروني هو غالباً المكان الأول الذي يقرر فيه العميل أن يثق بك. نبني مواقع ومنصات ويب سريعة وآمنة — مواقع شركات ومتاجر إلكترونية وبوابات عملاء ومنتجات SaaS — بتقنيات حديثة مثل Next.js وReact، مع نظام لإدارة المحتوى يستطيع فريقك استخدامه دون الحاجة إلى مطوّر.\n\nكل موقع نبنيه جاهز لمحركات البحث منذ اليوم الأول: روابط واضحة وبيانات منظمة وسرعة تحميل عالية على شبكات الجوال ودعم كامل للعربية والإنجليزية بتصميم صحيح من اليمين إلى اليسار. ويأتي كل موقع مزوّداً بالتحليلات وتتبّع التحويلات لتعرف أي الصفحات تجلب لك العملاء.",
-    title: "تطوير المواقع",
-    description: "مواقع ومنصات ويب عالية الأداء مبنية بأحدث التقنيات — سريعة وآمنة وجاهزة لمحركات البحث، ويسهل على فريقك إدارتها.",
-    tags: ["Next.js و React", "المتاجر الإلكترونية", "أنظمة إدارة المحتوى"],
+    title: "تطوير مواقع ومنصات ويب للشركات في مصر والخليج",
+    description: "مواقع شركات ومتاجر إلكترونية ومنصات ويب ولوحات تحكم، سريعة وعربية أولاً، مبنية على Next.js وجاهزة لمحركات البحث ويسهل على فريقك إدارتها.",
+    tags: ["مواقع الشركات", "المتاجر الإلكترونية", "منصات وبوابات عملاء", "Next.js و React", "نظام إدارة محتوى", "جاهزية لمحركات البحث"],
+    longDescription: "نطوّر في إتقان مواقع الشركات والمتاجر الإلكترونية ومنصات الويب ولوحات التحكم للشركات في مصر والخليج، بتقنيات حديثة مثل Next.js وReact. كل موقع نبنيه سريع وآمن، ويدعم العربية والإنجليزية بتصميم صحيح من اليمين إلى اليسار، ومعه نظام لإدارة المحتوى يستخدمه فريقك دون الحاجة إلى مطوّر.\n\nماذا نبني: موقع تعريفي للشركة يشرح خدماتها ويستقبل طلبات العملاء، ومتجر إلكتروني بكتالوج وسلة ودفع إلكتروني، ومنصة ويب أو بوابة عملاء بحسابات وصلاحيات، ولوحات تحكم داخلية لإدارة البيانات والطلبات.\n\nعربي أولاً: نصمم النسخة العربية كأساس لا كترجمة، بخطوط عربية واضحة وتخطيط من اليمين إلى اليسار ونصوص تُقرأ بشكل طبيعي، مع نسخة إنجليزية مرتبطة بها لمحركات البحث.\n\nالأداء ومحركات البحث: روابط واضحة، وبيانات منظمة، وعنوان ووصف لكل صفحة، وسرعة تحميل جيدة على شبكات الموبايل، وخريطة موقع تتحدث تلقائياً. ونجهز التحليلات وتتبع التحويلات لتعرف أي الصفحات تجلب لك العملاء.\n\nإدارة المحتوى: لوحة تحكم بسيطة يضيف منها فريقك الصفحات والمقالات والمنتجات والصور، ويعدّل العناوين والوصف الخاص بمحركات البحث، بالعربية والإنجليزية.\n\nإذا كان ما تحتاجه نظاماً لإدارة الطلبات أو المخزون أو العملاء أكثر من موقع، فخدمة برمجة الأنظمة المخصصة هي الأنسب لك، ويمكن ربطها بموقعك لاحقاً.\n\nما الذي يحدد المدة والتكلفة: عدد الصفحات وأنواعها، واللغات، والمزايا مثل الدفع والحسابات، والتكاملات مع الأنظمة الأخرى، ونقل المحتوى الحالي. نحدد النطاق معك أولاً، ثم نبني على مراحل واضحة، ونواصل الدعم والتحديثات بعد الإطلاق.",
   },
   "mobile-app-development": {
-    longDescription: "نطوّر تطبيقات iOS وAndroid من قاعدة برمجية واحدة باستخدام React Native وFlutter، لتطلق تطبيقك على المتجرين أسرع وتدير منتجاً واحداً بدلاً من اثنين. أطلق فريقنا تطبيقات حقيقية تتضمن الإشعارات والتخزين المحلي والروابط العميقة ورفع الوسائط والحركات الانسيابية — منها تطبيق يستخدمه أكثر من 60,000 شخص.\n\nنتولى الرحلة كاملة: تصميم تجربة المستخدم والواجهات، والتطبيق نفسه، والخادم وواجهات API التي يحتاجها، والنشر على المتاجر والإطلاق. ندعم العربية والإنجليزية منذ البداية بواجهات مصممة للقراءة من اليمين إلى اليسار.",
-    title: "تطبيقات الجوال",
-    description: "تطبيقات iOS وAndroid بجودة التطبيقات الأصلية من قاعدة برمجية واحدة، مصممة حول مستخدميك ومهيأة للنمو مع أعمالك.",
-    tags: ["iOS و Android", "Flutter", "React Native"],
-  },
-  "custom-software-development": {
-    longDescription: "عندما تعجز جداول البيانات والأدوات الجاهزة عن مواكبة عملك، تأتي البرمجيات المخصصة لتناسب طريقة عملك الفعلية. نبني لوحات التحكم ولوحات الإدارة والأدوات الداخلية وأنظمة بأسلوب ERP وCRM، والتكاملات التي تربطها بمتجرك وبوابة الدفع والموردين والحسابات.\n\nجزء كبير من هذا العمل هو أتمتة الأعمال: استبدال الخطوات اليدوية المتكررة — معالجة الطلبات وإدخال البيانات وتحديث الحالات والتقارير — بمسارات عمل موثوقة. بنى فريقنا منصات أتمتة تنقل الطلبات بين المتاجر والموردين على نطاق واسع، مع تدفقات بيانات معقدة عبر واجهات API خارجية.",
-    title: "البرمجيات المخصصة",
-    description: "أنظمة ERP وCRM وأدوات داخلية مصممة على طريقة عملك الفعلية — تؤتمت العمليات وتربط جميع الأقسام ببعضها.",
-    tags: ["ERP و CRM", "التكاملات", "السحابة و DevOps"],
+    title: "برمجة تطبيقات موبايل iOS وAndroid في مصر والخليج",
+    description: "تطبيقات iOS وAndroid من قاعدة برمجية واحدة بـ Flutter أو React Native، عربية أولاً ومربوطة بنظامك ولوحة التحكم، من الفكرة إلى النشر في المتاجر.",
+    tags: ["iOS و Android", "Flutter", "React Native", "الخادم ولوحة التحكم", "الإشعارات والروابط العميقة", "النشر على المتاجر"],
+    longDescription: "نطوّر تطبيقات موبايل لنظامي iOS وAndroid من قاعدة برمجية واحدة باستخدام Flutter أو React Native، لتطلق تطبيقك على المتجرين وتدير منتجاً واحداً بدل اثنين. نتولى الرحلة كاملة: تصميم تجربة المستخدم، وبرمجة التطبيق، والخادم ولوحة التحكم التي تديره، والنشر على App Store وGoogle Play.\n\nمتى تحتاج تطبيقاً: حين يستخدم عملاؤك خدمتك بشكل متكرر، أو تحتاج إلى إشعارات فورية، أو إلى مزايا تعمل دون اتصال بالإنترنت. وإذا كان الاستخدام عرضياً، فقد يكفيك موقع ويب سريع أو تطبيق ويب (PWA)، وسنخبرك بذلك بوضوح قبل البدء.\n\nماذا يشمل التطبيق: تسجيل الدخول والحسابات، والإشعارات، والتخزين المحلي، والروابط العميقة، ورفع الصور والملفات، والدفع داخل التطبيق حين يلزم، مع ربطه بنظامك أو بلوحة التحكم عبر واجهات API.\n\nعربي أولاً: واجهات مصممة للقراءة من اليمين إلى اليسار، وخطوط عربية واضحة، ودعم للإنجليزية من البداية، حتى لا تحتاج إلى إعادة تصميم حين تتوسع إلى سوق جديد.\n\nFlutter أم React Native: كلاهما يبني تطبيقاً واحداً للنظامين. نختار بينهما حسب طبيعة التطبيق والمزايا المطلوبة وخطة تطويره بعد الإطلاق، ونشرح لك سبب الاختيار.\n\nالنشر وما بعده: نجهز حسابات المتاجر وصفحة التطبيق ومتطلبات المراجعة، ثم نتابع الأداء والأعطال ونطلق التحديثات.\n\nما الذي يحدد المدة والتكلفة: عدد الشاشات والمزايا، والخادم ولوحة التحكم، والتكاملات مع الأنظمة الأخرى. نحدد النطاق معك أولاً، ونبدأ بنسخة أولى مركزة ثم نضيف المزايا على مراحل.",
   },
   "ui-ux-design-branding": {
-    longDescription: "التصميم الجيد يجعل المنتج سهل الاستخدام والعلامة التجارية سهلة التذكّر. نصمّم الهويات البصرية — الشعار والألوان والخطوط واللغة البصرية — ونصمّم واجهات المواقع والتطبيقات حول سلوك عملائك الفعلي.\n\nنصمّم الواجهات العربية وثنائية اللغة كما ينبغي: تخطيط من اليمين إلى اليسار وخطوط عربية ومحتوى يُقرأ بشكل طبيعي، لا مجرد نسخة معكوسة من التصميم الإنجليزي. ونسلّم التصاميم كأنظمة تصميم قابلة لإعادة الاستخدام، ليبقى منتجك متسقاً مع نموه.",
-    title: "تصميم UI/UX والهوية",
-    description: "هويات بصرية وواجهات منتجات مصممة بعناية — من الشعار واللغة البصرية إلى أنظمة التصميم المتكاملة.",
-    tags: ["الهوية البصرية", "UI/UX", "أنظمة التصميم"],
+    title: "تصميم واجهات UI/UX عربية وهوية بصرية",
+    description: "نصمم واجهات مواقع وتطبيقات وأنظمة إدارة عربية أولاً، وهويات بصرية متكاملة، من الشعار واللغة البصرية إلى أنظمة تصميم يسهل تنفيذها وتطويرها.",
+    tags: ["الهوية البصرية", "تصميم UI/UX", "واجهات عربية من اليمين لليسار", "تصميم لوحات التحكم", "نماذج تفاعلية قبل البرمجة", "أنظمة التصميم"],
+    longDescription: "نصمم في إتقان واجهات المواقع والتطبيقات وأنظمة الإدارة، والهويات البصرية للشركات، بالعربية أولاً. الهدف منتج سهل الاستخدام وعلامة تجارية سهلة التذكّر، مبنيان على سلوك عملائك الفعلي لا على الذوق وحده.\n\nتصميم تجربة المستخدم والواجهات: نبدأ بفهم المستخدمين ورحلتهم، ثم نرسم مخطط الشاشات، ونصمم نموذجاً تفاعلياً يمكن تجربته قبل البرمجة، ونسلّم التصميم النهائي جاهزاً للتنفيذ.\n\nواجهات عربية صحيحة: تخطيط من اليمين إلى اليسار، وخطوط عربية مقروءة، وأرقام ونصوص تُعرض بشكل سليم، لا نسخة معكوسة من التصميم الإنجليزي.\n\nلوحات التحكم وأنظمة الإدارة: نصمم شاشات الأنظمة الداخلية مثل ERP وCRM بحيث يجد الموظف ما يحتاجه بسرعة: جداول واضحة، وفلاتر، ونماذج إدخال مختصرة، وصلاحيات مفهومة.\n\nالهوية البصرية: الشعار والألوان والخطوط واللغة البصرية ودليل استخدامها، لتظهر علامتك بشكل متسق في الموقع والتطبيق ووسائل التواصل.\n\nأنظمة التصميم: نسلّم مكونات قابلة لإعادة الاستخدام وقواعد واضحة للألوان والمسافات والخطوط، ليبقى منتجك متسقاً مع نموه ويسهل على المطورين تنفيذه.",
   },
 };
 
@@ -550,14 +550,14 @@ export const PROJECTS_AR: Record<string, Pick<Project, "category" | "platform" |
     solution: "إتقان تيوتر يدير كل ذلك في منصة واحدة: اشتراكات تولّد الحصص، وحضور الطلاب والمعلمين، وفواتير العائلات ورواتب المعلمين، ومتابعة التقدم سورةً سورة وآيةً آية بتقارير يتابعها أولياء الأمور.\n\nتعمل على الويب ويمكن تثبيتها على الجوال والكمبيوتر من غير متجر تطبيقات، بالعربية والإنجليزية، بأربع بوابات: الإدارة والمعلم وولي الأمر والطالب. السور الـ114 كلها مدمجة، ولكل أكاديمية قاعدة بيانات مستقلة.",
     category: "منصة ويب · تعليم · SaaS",
     platform: "ويب",
-    summary: "منصة لأكاديميات القرآن تدير مدرسة أونلاين كاملة — الطلاب والمعلمين والحصص المباشرة والمدفوعات وأولياء الأمور — وتتابع كل طالب سورةً سورة وآيةً آية.",
+    summary: "منصة لأكاديميات القرآن تدير مدرسة أونلاين كاملة: الطلاب والمعلمين والحصص المباشرة والمدفوعات وأولياء الأمور، وتتابع كل طالب سورةً سورة وآيةً آية.",
     features: [
       "اشتراكات تولّد الحصص المتكررة، مع حصص التعويض والحصص التجريبية",
       "حضور الطلاب والمعلمين مع تنبيه أولياء الأمور عند الغياب",
       "فواتير عائلية ودفع عبر Stripe وPayPal ومحافظ للطلاب",
       "رواتب المعلمين محسوبة من الحصص التي درّسوها",
       "مستويات مرتبطة بالسور ونطاقات الآيات، وواجبات وتقارير شهرية وشهادات",
-      "أربع بوابات: الإدارة والمعلم وولي الأمر والطالب — بالعربية والإنجليزية",
+      "أربع بوابات: الإدارة والمعلم وولي الأمر والطالب، بالعربية والإنجليزية",
     ],
     scope: ["منصة ويب", "SaaS", "تعليم"],
     contribution: "منتج من إتقان، أسّسه وبناه مؤسس إتقان باستخدام Next.js وDjango: كل حصة مرتبطة بسورة ونطاق آيات عبر السور الـ114 كلها، وقاعدة بيانات مستقلة لكل أكاديمية.",
@@ -648,13 +648,13 @@ export const PROJECTS_AR: Record<string, Pick<Project, "category" | "platform" |
     contribution: "عمل مؤسس إتقان على الواجهة الأمامية لموقع الدروس باستخدام Next.js وTypeScript.",
   },
   "etqan-studio": {
-    industry: "استوديو برمجيات وذكاء اصطناعي",
+    industry: "تطوير برمجيات · أنظمة إدارة الأعمال",
     country: "مصر",
     challenge: "تحتاج الشركات إلى فريق واحد للموقع والتطبيق والنظام الذي يقف خلفهما.",
-    solution: "إتقان استوديو برمجيات وذكاء اصطناعي تأسس في الجيزة بمصر. يبني المواقع وتطبيقات iOS وAndroid والبرمجيات المخصصة مثل أنظمة ERP وCRM للشركات في مصر والخليج، من الفكرة الأولى حتى الإطلاق والدعم.\n\nموقعه الخاص، المبني بـ Next.js على خلفية Django، ثنائي اللغة ويديره الفريق من لوحة إدارة محتوى مخصصة. كل مشروع يمر بست خطوات، من الاكتشاف حتى الإطلاق، ثم دعم مستمر.",
+    solution: "موقع إتقان هو الموقع ثنائي اللغة لشركة إتقان (ETQAN++)، شركة برمجيات تأسست في الجيزة بمصر، وتبني أنظمة إدارة مخصصة مثل ERP وCRM، والتكاملات، وتطبيقات الويب والموبايل. صمّمته إتقان وبنته بنفسها.\n\nيعدّل الفريق كل خدمة ومشروع ومقال من لوحة إدارة مخصصة، وتظهر التعديلات على الموقع خلال ثوانٍ. وكل مشروع تنفذه إتقان يمر بست خطوات، من الاكتشاف حتى الإطلاق، ثم دعم مستمر.",
     category: "موقع إلكتروني · نظام إدارة محتوى · هوية",
     platform: "ويب",
-    summary: "موقع إتقان ثنائي اللغة ولوحة إدارة المحتوى الخاصة به — الموقع الذي تتصفحه الآن.",
+    summary: "موقع إتقان ثنائي اللغة ولوحة إدارة المحتوى الخاصة به، وهو الموقع الذي تتصفحه الآن.",
     features: [
       "بالعربية والإنجليزية، من اليمين لليسار ومن اليسار لليمين",
       "الخدمات والأعمال والمدونة والتواصل، تُدار من لوحة تحكم مخصصة",
@@ -668,11 +668,11 @@ export const PROJECTS_AR: Record<string, Pick<Project, "category" | "platform" |
 
 /** Arabic alt text for built-in screenshots, by project and position. */
 export const GALLERY_ALT_AR: Record<string, string[]> = {
-  "etqan-tutor": ["إتقان تيوتر — تقدّم يراه أولياء الأمور، سورةً سورة وآيةً آية"],
+  "etqan-tutor": ["إتقان تيوتر: تقدّم يراه أولياء الأمور، سورةً سورة وآيةً آية"],
   tazakka: [
-    "تزكّى — مواقيت الصلاة بالدقيقة لتدرك الفجر كل يوم",
-    "تزكّى — شجرة تنمو بقيامك للصلاة",
-    "تزكّى — محتوى تزكوي: مقالات وصوتيات ومرئيات",
+    "تزكّى: مواقيت الصلاة بالدقيقة لتدرك الفجر كل يوم",
+    "تزكّى: شجرة تنمو بقيامك للصلاة",
+    "تزكّى: محتوى تزكوي: مقالات وصوتيات ومرئيات",
   ],
 };
 
@@ -685,9 +685,9 @@ export const PLATFORM_AR: Record<string, string> = {
 };
 
 export const PROCESS_AR: TimelineItem[] = [
-  { date: "01", title: "التقييم", subtitle: "نفهم المشكلة ونحدّد الفرصة.", description: "نحلّل سير العمل الحالي وأهداف العمل وجاهزية البيانات والتحديات التشغيلية ومؤشرات النجاح. وقبل أن نبني أي شيء، نحدّد أين يصنع الذكاء الاصطناعي قيمة حقيقية." },
-  { date: "02", title: "البناء", subtitle: "نصمّم ونطوّر وندمج ونقيّم.", description: "نبني المنتج أو النظام حول الاحتياجات التشغيلية الفعلية — هندسة الذكاء الاصطناعي وتطوير البرمجيات والتكاملات والاختبار والتقييم وتطبيق الضوابط المناسبة." },
-  { date: "03", title: "التوسّع", subtitle: "نراقب ونحسّن ونطوّر.", description: "نقيّم أداء النظام باستمرار ونحسّن موثوقيته ونطوّر الحلول مع تغيّر احتياجات العمل — لتبقى مفيدة وفعّالة وموثوقة مع الوقت." },
+  { date: "01", title: "الفهم", subtitle: "نفهم طريقة عملك ونحدد أول موديول.", description: "نرسم طريقة عمل شركتك اليوم: المبيعات والمخازن والمشتريات والحسابات ومتابعة العملاء، والجداول والأدوات المستخدمة فيها. ثم نتفق على أول موديول نبنيه وما يجب أن يؤديه." },
+  { date: "02", title: "البناء", subtitle: "نصمم ونبني ونختبر ببيانات حقيقية.", description: "نصمم واجهات يمكنك تجربتها قبل البرمجة، ونبني أول موديول على مراحل قصيرة، ونختبره ببياناتك الحقيقية، ثم ننقل بياناتك وندرّب فريقك." },
+  { date: "03", title: "التوسّع", subtitle: "نضيف الموديولات ونربط ونحسّن.", description: "نضيف الموديولات والربط مع متجرك والواتساب والأتمتة حسب احتياج العمل، ونواصل دعم النظام وتطويره بعد التشغيل." },
 ];
 
 export const processFor = (locale: Locale) => (locale === "ar" ? PROCESS_AR : PROCESS);
