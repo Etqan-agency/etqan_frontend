@@ -9,7 +9,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import ContactBar from "@/components/ContactBar";
 import { NotFoundCopyProvider } from "@/components/NotFoundCopy";
 import { getSite } from "@/lib/api";
-import { GTM_ID, SITE_NAME, SITE_URL } from "@/lib/site";
+import { GTM_ID, SITE_NAME, SITE_URL, siteVerification } from "@/lib/site";
 import { LOCALES, dirOf, isLocale, languageAlternates, localePath, type Locale } from "@/i18n/config";
 import { getDictionary, getCopy } from "@/i18n";
 import "../globals.css";
@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
     robots: { index: true, follow: true },
+    verification: siteVerification(),
   };
 }
 
