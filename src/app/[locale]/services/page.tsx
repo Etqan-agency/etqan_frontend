@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import InnerPage from "@/components/detail/InnerPage";
 import Breadcrumbs from "@/components/detail/Breadcrumbs";
 import ServiceVisual from "@/components/ServiceVisual";
+import SolutionCards from "@/components/detail/SolutionCards";
 import { getServices } from "@/lib/api";
+import { SOLUTIONS_UI } from "@/lib/solutions";
 import { pageMetadata } from "@/lib/seo";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
 import { getCopy } from "@/i18n";
@@ -36,6 +38,7 @@ export default async function ServicesHub({ params }: Params) {
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{d.servicesIntro}</p>
         </div>
       </section>
+      <SolutionCards locale={locale} heading={SOLUTIONS_UI[locale].hub} intro={SOLUTIONS_UI[locale].hubIntro} />
       <section id="services-list" className="border-t border-border px-6 py-16 md:px-10 md:py-24">
         <ul className="mx-auto grid max-w-[1520px] gap-8 md:grid-cols-2 xl:grid-cols-3">
           {services.map((s) => (

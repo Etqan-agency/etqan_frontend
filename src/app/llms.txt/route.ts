@@ -1,8 +1,13 @@
 import { SITE_URL } from "@/lib/site";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 // A short, factual summary for AI assistants (https://llmstxt.org). The middleware skips paths with a dot,
 // so this is served at /llms.txt as-is. Facts only: no prices, client claims or superlatives.
 export const dynamic = "force-static";
+
+const SYSTEM_PAGES = SOLUTIONS.map(
+  (s) => `- ${s.copy.en.name}: ${SITE_URL}${solutionPath(s.slug)}\n- ${s.copy.ar.name} (Arabic): ${SITE_URL}/ar${solutionPath(s.slug)}`,
+).join("\n");
 
 const BODY = `# ETQAN++ (Etqan, إتقان)
 
@@ -27,8 +32,9 @@ ETQAN++ is a software development company based in 6th of October City, Giza, Eg
 
 - Home (English): ${SITE_URL}/
 - Home (Arabic): ${SITE_URL}/ar
-- Custom ERP & CRM systems: ${SITE_URL}/services/custom-software-development
-- Custom ERP & CRM systems (Arabic): ${SITE_URL}/ar/services/custom-software-development
+${SYSTEM_PAGES}
+- ERP & CRM overview: ${SITE_URL}/services/custom-software-development
+- ERP & CRM overview (Arabic): ${SITE_URL}/ar/services/custom-software-development
 - Services: ${SITE_URL}/services
 - Projects: ${SITE_URL}/projects
 - About: ${SITE_URL}/about

@@ -11,6 +11,7 @@ import Process from "@/components/Process";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { getProjects, getServices, getSite } from "@/lib/api";
+import { solutionPath } from "@/lib/solutions";
 import { getNav } from "@/lib/nav";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -72,7 +73,10 @@ export default async function Home({ params }: Params) {
         <PeakHero subtitle={site.subtitle} projectsHref={localePath(locale, "/projects")} t={heroWithTitle(t.hero, site.heroTitle)} p={t.peak} />
         <TrustedBrands heading={t.brands.heading} stackHeading={t.brands.stackHeading} />
         <FeaturedWork projects={projects} t={t.work} projectsPath={localePath(locale, "/projects")} teamBadge={t.detail.teamBadge} viewAll={t.detail.allProjects} dir={dirOf(locale)} />
-        <WhatWeDo t={t.whatWeDo} />
+        <WhatWeDo
+          t={t.whatWeDo}
+          hrefs={(["erp-system-development", "crm-development", "store-inventory-whatsapp-integration"] as const).map((s) => localePath(locale, solutionPath(s)))}
+        />
         <FeaturedProduct t={t.product} href={localePath(locale, "/projects/etqan-tutor")} />
         <About text={site.about} t={t.about} href={localePath(locale, "/about")} />
         <Process items={await getProcessCopy(locale)} t={t.process} intro={t.process.intro} />

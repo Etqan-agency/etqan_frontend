@@ -1,4 +1,5 @@
 import { blogIsLive, getServices } from "./api";
+import { SOLUTIONS, solutionPath } from "./solutions";
 import { LOCALES, localePath, type Locale } from "@/i18n/config";
 import { getCopy, getLegalCopy } from "@/i18n";
 
@@ -23,7 +24,10 @@ export async function getNav(locale: Locale, path: string, locales: readonly Loc
     {
       label: t.services,
       href: p("/services"),
-      children: services.map((s) => ({ label: s.title, href: p(`/services/${s.slug}`), description: s.description })),
+      children: [
+        ...SOLUTIONS.map((s) => ({ label: s.copy[locale].name, href: p(solutionPath(s.slug)), description: s.copy[locale].card })),
+        ...services.map((s) => ({ label: s.title, href: p(`/services/${s.slug}`), description: s.description })),
+      ],
     },
     { label: t.projects, href: p("/projects") },
     ...(showBlog ? [{ label: t.blog, href: p("/blog") }] : []),

@@ -11,11 +11,13 @@ import { getCopy } from "@/i18n";
  * project pages because that's where buying decisions happen), and the footer.
  */
 export default async function InnerPage({
-  locale, path, children, withContact = true, locales,
+  locale, path, children, withContact = true, locales, defaultService,
 }: {
   locale: Locale; path: string; children: React.ReactNode; withContact?: boolean;
   /** Languages this page exists in (default: all), so the language switch never leads to a 404. */
   locales?: readonly Locale[];
+  /** Service slug preselected in the contact form. */
+  defaultService?: string;
 }) {
   const t = await getCopy(locale);
   const [site, services, nav] = await Promise.all([getSite(locale), getServices(locale), getNav(locale, path, locales)]);
@@ -25,7 +27,7 @@ export default async function InnerPage({
       <Navbar contact={site.contact} t={t.nav} {...nav} />
       <main id="main" tabIndex={-1} className="pt-20">
         {children}
-        {withContact && <Contact contact={site.contact} services={services.map((s) => ({ slug: s.slug, title: s.title }))} t={t.contact} form={t.form} />}
+        {withContact && <Contact contact={site.contact} services={services.map((s) => ({ slug: s.slug, title: s.title }))} t={t.contact} form={t.form} defaultService={defaultService} />}
       </main>
       <Footer contact={site.contact} services={services} t={t.footer} nav={nav.links} locale={locale} />
     </>

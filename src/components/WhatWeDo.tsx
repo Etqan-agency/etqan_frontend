@@ -1,10 +1,11 @@
 import { Boxes, Cpu, Workflow } from "lucide-react";
+import Link from "next/link";
 import type { Dictionary } from "@/i18n";
 
 const ICONS = [Cpu, Boxes, Workflow];
 
 /** Homepage "What We Do": the three things ETQAN builds. Copy lives in the dictionary (editable from the dashboard). */
-export default function WhatWeDo({ t }: { t: Dictionary["whatWeDo"] }) {
+export default function WhatWeDo({ t, hrefs = [] }: { t: Dictionary["whatWeDo"]; hrefs?: string[] }) {
   return (
     <section id="what-we-do" className="border-t border-border px-6 py-24 md:px-10 md:py-40">
       <div className="mx-auto max-w-[1520px]">
@@ -28,7 +29,9 @@ export default function WhatWeDo({ t }: { t: Dictionary["whatWeDo"] }) {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-10 text-2xl font-medium leading-tight tracking-[-0.03em] md:text-3xl">{item.title}</h3>
+                <h3 className="mt-10 text-2xl font-medium leading-tight tracking-[-0.03em] md:text-3xl">
+                  {hrefs[i] ? <Link href={hrefs[i]} className="underline-offset-8 hover:underline">{item.title}</Link> : item.title}
+                </h3>
                 {item.text.map((p) => (
                   <p key={p} className="mt-4 text-sm leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/70 md:text-base">
                     {p}

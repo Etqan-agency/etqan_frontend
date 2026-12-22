@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import type { Contact, Service } from "@/lib/data";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import type { NavLink } from "@/lib/nav";
 import type { Dictionary } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
@@ -39,6 +40,9 @@ export default async function Footer({
           <nav aria-label={t.services} className="md:col-span-3">
             <p className={heading}>{t.services}</p>
             <ul className="mt-5 space-y-3">
+              {SOLUTIONS.map((s) => (
+                <li key={s.slug}><Link href={localePath(locale, solutionPath(s.slug))} className={link}>{s.copy[locale].name}</Link></li>
+              ))}
               {services.map((s) => (
                 <li key={s.slug}><Link href={localePath(locale, `/services/${s.slug}`)} className={link}>{s.title}</Link></li>
               ))}

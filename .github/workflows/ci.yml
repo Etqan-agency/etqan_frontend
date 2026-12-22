@@ -3,9 +3,9 @@
 name: CI
 
 on:
+  # No push trigger: production ships from the monorepo with scripts/ship.sh, which runs these
+  # same checks locally first (saves the account's hosted Actions minutes).
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "0 5 * * 1" # weekly, so new advisories in dependencies show up

@@ -7,8 +7,11 @@ import ServiceVisual from "@/components/ServiceVisual";
 import ProjectCard from "@/components/detail/ProjectCard";
 import Faqs from "@/components/detail/Faqs";
 import Process from "@/components/Process";
+import SolutionCards from "@/components/detail/SolutionCards";
+import SolutionPage from "@/components/detail/SolutionPage";
 import { getFaqs, getProjects, getService, getServices, getSite } from "@/lib/api";
 import { redirectOrNotFound } from "@/lib/redirects";
+import { SOLUTIONS, SOLUTIONS_PARENT, SOLUTIONS_UI, getSolution, solutionPath } from "@/lib/solutions";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { isLocale, localePath, type Locale } from "@/i18n/config";
@@ -20,12 +23,17 @@ type Params = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) return [];
-  return (await getServices(params.locale)).map((s) => ({ slug: s.slug }));
+  return [...SOLUTIONS, ...(await getServices(params.locale))].map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
+  const solution = getSolution(slug);
+  if (solution) {
+    const c = solution.copy[locale];
+    return pageMetadata({ locale, path: solutionPath(solution.slug), title: c.metaTitle, description: c.metaDescription, absoluteTitle: true });
+  }
   const s = await getService(slug, locale);
   if (!s) return {};
   return pageMetadata({
@@ -45,6 +53,8 @@ export default async function ServicePage({ params }: Params) {
   const { locale: raw, slug } = await params;
   if (!isLocale(raw)) notFound();
   const locale: Locale = raw;
+  const solution = getSolution(slug);
+  if (solution) return <SolutionPage solution={solution} locale={locale} />;
   const [service, services, projects, faqs, site] = await Promise.all([
     getService(slug, locale), getServices(locale), getProjects(locale), getFaqs(slug, locale), getSite(locale),
   ]);
@@ -107,6 +117,8 @@ export default async function ServicePage({ params }: Params) {
           </div>
         </section>
       )}
+
+      {service.slug === SOLUTIONS_PARENT && <SolutionCards locale={locale} heading={SOLUTIONS_UI[locale].hub} intro={SOLUTIONS_UI[locale].hubIntro} />}
 
       {/* What's included */}
       {service.tags.length > 0 && (

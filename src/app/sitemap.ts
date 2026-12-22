@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { API_CACHE_TAG, API_URL, BLOG_MIN_POSTS, getPosts, getProjects, getServices } from "@/lib/api";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { absoluteUrl, canonicalElsewhere, isIndexable, NOINDEX_SITE } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -12,7 +13,7 @@ type Entry = { path: string; priority: number; lastModified?: string; locales?: 
  * when that copy really changes: stamping "now" on every regenerate makes search engines distrust lastmod
  * site-wide, including the accurate dates of services, projects and posts.
  */
-const STATIC_LASTMOD = "2026-12-21";
+const STATIC_LASTMOD = "2026-12-22";
 
 /** The most recent of some ISO dates (and the static date), for index pages listing dated items. */
 const latest = (dates: (string | undefined)[]) =>
@@ -37,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/tools/website-or-app-quiz", priority: 0.8 },
     { path: "/privacy", priority: 0.3 },
     { path: "/terms", priority: 0.3 },
+    ...SOLUTIONS.map((s) => ({ path: solutionPath(s.slug), priority: 0.9 })),
     ...services.filter((s) => isIndexable(s.seo?.noindex)).map((s) => ({ path: `/services/${s.slug}`, priority: 0.9, lastModified: s.updatedAt })),
     ...projects.filter((p) => isIndexable(p.seo?.noindex)).map((p) => ({ path: `/projects/${p.id}`, priority: 0.7, lastModified: p.updatedAt })),
   ];

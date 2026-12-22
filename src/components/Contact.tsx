@@ -3,9 +3,9 @@ import type { Contact as ContactInfo } from "@/lib/data";
 import type { Dictionary } from "@/i18n";
 
 export default function Contact({
-  contact, services, t, form,
+  contact, services, t, form, defaultService,
 }: {
-  contact: ContactInfo; services: ServiceOption[]; t: Dictionary["contact"]; form: Dictionary["form"];
+  contact: ContactInfo; services: ServiceOption[]; t: Dictionary["contact"]; form: Dictionary["form"]; defaultService?: string;
 }) {
   return (
     <section id="contact" className="relative overflow-hidden bg-navy px-6 py-32 text-white md:py-48">
@@ -26,7 +26,7 @@ export default function Contact({
         <div className="mt-16 w-full max-w-3xl">
           {t.formTitle && <h3 className="text-2xl font-medium tracking-[-0.03em] md:text-3xl">{t.formTitle}</h3>}
           {t.formText && <p className="mx-auto mb-10 mt-4 max-w-xl text-sm leading-relaxed text-white/70 md:text-base">{t.formText}</p>}
-          <ContactForm services={services} fallbackEmail={contact.email} t={form} />
+          <ContactForm services={services} fallbackEmail={contact.email} t={form} defaultService={defaultService} />
         </div>
         {t.closing && <p className="mt-16 text-xl font-medium md:text-2xl"><span className="text-gradient">{t.closing}</span></p>}
         <div className="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[11px] font-medium uppercase tracking-[0.3em] text-white/70">

@@ -32,7 +32,7 @@ function errorText(data: unknown, fallback: string): string {
 
 export type ServiceOption = { slug: string; title: string };
 
-export default function ContactForm({ services, fallbackEmail, t }: { services: ServiceOption[]; fallbackEmail: string; t: Dictionary["form"] }) {
+export default function ContactForm({ services, fallbackEmail, t, defaultService }: { services: ServiceOption[]; fallbackEmail: string; t: Dictionary["form"]; defaultService?: string }) {
   const router = useRouter();
   const privacyHref = usePathname()?.startsWith("/ar") ? "/ar/privacy" : "/privacy";
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -136,7 +136,7 @@ export default function ContactForm({ services, fallbackEmail, t }: { services: 
       </div>
       <div>
         <label htmlFor={f("project_type")} className={label}>{t.need}</label>
-        <select id={f("project_type")} name="project_type" required defaultValue="" className={`${field} appearance-none [&>option]:text-navy`}>
+        <select id={f("project_type")} name="project_type" required defaultValue={services.some((s) => s.slug === defaultService) ? defaultService : ""} className={`${field} appearance-none [&>option]:text-navy`}>
           <option value="" disabled>{t.need}</option>
           {services.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
           <option value="Other">{t.other}</option>
