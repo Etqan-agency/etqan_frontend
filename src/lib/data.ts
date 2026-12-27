@@ -151,25 +151,25 @@ export const PROJECTS: Project[] = [
     image: { src: "/images/work/etqan-tutor.webp", width: 1600, height: 893 },
     liveUrl: "https://tutor.etqanpp.com/en/",
     gallery: [
-      { src: "/images/work/etqan-tutor-quran.webp", width: 1600, height: 879, alt: "Etqan Tutor — progress parents can see, surah by surah, verse by verse" },
+      { src: "/images/work/etqan-tutor-quran.webp", width: 1600, height: 879, alt: "Etqan Tutor: levels linked to surahs and verse ranges" },
     ],
     summary:
-      "A Quran academy platform that runs a whole online school — students, teachers, live lessons, payments and parents — tracking every student surah by surah and verse by verse.",
+      "A Quran academy platform that runs a whole online school — students, teachers, live lessons, payments and parents. Curriculum levels can link to surahs and verse ranges.",
     industry: "Education · Quran academies",
     challenge: "An online Quran school juggles students, teachers, live lessons, payments and parents who want to see progress.",
-    solution: "Etqan Tutor runs all of it in one platform: subscriptions that generate the sessions, attendance for students and teachers, family invoicing and teacher payroll, and progress tracked surah by surah and verse by verse, with reports parents can follow.\n\nIt works on the web and installs on phones and computers without an app store, in Arabic and English, with four portals: office, teacher, parent and student. All 114 surahs are built in, and every academy gets its own separate database.",
+    solution: "Etqan Tutor runs all of it in one platform: subscriptions that generate the sessions, attendance for students and teachers, family invoicing and teacher payroll, and a curriculum that, when switched on, links levels to surahs and verse ranges.\n\nIt works on the web and installs on phones and computers without an app store, in Arabic and English, with four portals: office, teacher, parent and student. All 114 surahs are built in, and every academy gets its own separate data space.",
     features: [
-      "Subscriptions that generate recurring sessions, with make-ups and trial lessons",
+      "Subscriptions that generate recurring sessions, with optional make-ups and trial lessons",
       "Attendance for students and teachers, with absence alerts to parents",
-      "Family invoices, Stripe and PayPal, student wallets",
+      "Family invoices, with optional online payment through Stripe or PayPal",
       "Teacher payroll worked out from the sessions taught",
-      "Levels linked to surahs and verse ranges, homework, monthly reports and certificates",
+      "Optional curriculum: levels linked to surahs and verse ranges, homework and certificates",
       "Four portals: office, teacher, parent and student — Arabic and English",
     ],
     scope: ["Web Platform", "SaaS", "Education"],
     technologies: ["Next.js", "Django", "PostgreSQL", "Stripe", "PayPal", "PWA"],
     contribution:
-      "An ETQAN product, founded and built by ETQAN's founder on Next.js and Django: every lesson linked to a surah and verse range across all 114 surahs, with a separate database for every academy.",
+      "An ETQAN product, founded and built by ETQAN's founder on Next.js and Django: curriculum topics can link to a surah and verse range across all 114 surahs, with a separate data space for every academy.",
   },
   {
     id: "qalamy-academy",
@@ -547,20 +547,20 @@ export const PROJECTS_AR: Record<string, Pick<Project, "category" | "platform" |
   "etqan-tutor": {
     industry: "تعليم · أكاديميات القرآن",
     challenge: "المدرسة القرآنية الأونلاين تدير طلاباً ومعلمين وحصصاً مباشرة ومدفوعات وأولياء أمور يريدون متابعة التقدم.",
-    solution: "إتقان تيوتر يدير كل ذلك في منصة واحدة: اشتراكات تولّد الحصص، وحضور الطلاب والمعلمين، وفواتير العائلات ورواتب المعلمين، ومتابعة التقدم سورةً سورة وآيةً آية بتقارير يتابعها أولياء الأمور.\n\nتعمل على الويب ويمكن تثبيتها على الجوال والكمبيوتر من غير متجر تطبيقات، بالعربية والإنجليزية، بأربع بوابات: الإدارة والمعلم وولي الأمر والطالب. السور الـ114 كلها مدمجة، ولكل أكاديمية قاعدة بيانات مستقلة.",
+    solution: "إتقان تيوتر يدير كل ذلك في منصة واحدة: اشتراكات تولّد الحصص، وحضور الطلاب والمعلمين، وفواتير العائلات ورواتب المعلمين، ومنهج يربط المستويات بالسور ونطاقات الآيات عند تفعيله.\n\nتعمل على الويب ويمكن تثبيتها على الجوال والكمبيوتر من غير متجر تطبيقات، بالعربية والإنجليزية، بأربع بوابات: الإدارة والمعلم وولي الأمر والطالب. السور الـ114 كلها مدمجة، ولكل أكاديمية مساحة بيانات مستقلة.",
     category: "منصة ويب · تعليم · SaaS",
     platform: "ويب",
-    summary: "منصة لأكاديميات القرآن تدير مدرسة أونلاين كاملة: الطلاب والمعلمين والحصص المباشرة والمدفوعات وأولياء الأمور، وتتابع كل طالب سورةً سورة وآيةً آية.",
+    summary: "منصة لأكاديميات القرآن تدير مدرسة أونلاين كاملة: الطلاب والمعلمين والحصص المباشرة والمدفوعات وأولياء الأمور، ويمكن ربط مستويات المنهج بالسور ونطاقات الآيات.",
     features: [
-      "اشتراكات تولّد الحصص المتكررة، مع حصص التعويض والحصص التجريبية",
+      "اشتراكات تولّد الحصص المتكررة، ويمكن تفعيل التعويض والحصص التجريبية",
       "حضور الطلاب والمعلمين مع تنبيه أولياء الأمور عند الغياب",
-      "فواتير عائلية ودفع عبر Stripe وPayPal ومحافظ للطلاب",
+      "فواتير عائلية، ودفع أونلاين عبر Stripe أو PayPal عند التفعيل",
       "رواتب المعلمين محسوبة من الحصص التي درّسوها",
-      "مستويات مرتبطة بالسور ونطاقات الآيات، وواجبات وتقارير شهرية وشهادات",
+      "منهج اختياري: مستويات مرتبطة بالسور ونطاقات الآيات، وواجبات وشهادات",
       "أربع بوابات: الإدارة والمعلم وولي الأمر والطالب، بالعربية والإنجليزية",
     ],
     scope: ["منصة ويب", "SaaS", "تعليم"],
-    contribution: "منتج من إتقان، أسّسه وبناه مؤسس إتقان باستخدام Next.js وDjango: كل حصة مرتبطة بسورة ونطاق آيات عبر السور الـ114 كلها، وقاعدة بيانات مستقلة لكل أكاديمية.",
+    contribution: "منتج من إتقان، أسّسه وبناه مؤسس إتقان باستخدام Next.js وDjango: يمكن ربط موضوعات المنهج بسورة ونطاق آيات عبر السور الـ114 كلها، ولكل أكاديمية مساحة بيانات مستقلة.",
   },
   "qalamy-academy": {
     industry: "تعليم · القرآن واللغة العربية",
@@ -668,7 +668,7 @@ export const PROJECTS_AR: Record<string, Pick<Project, "category" | "platform" |
 
 /** Arabic alt text for built-in screenshots, by project and position. */
 export const GALLERY_ALT_AR: Record<string, string[]> = {
-  "etqan-tutor": ["إتقان تيوتر: تقدّم يراه أولياء الأمور، سورةً سورة وآيةً آية"],
+  "etqan-tutor": ["إتقان تيوتر: مستويات مرتبطة بالسور ونطاقات الآيات"],
   tazakka: [
     "تزكّى: مواقيت الصلاة بالدقيقة لتدرك الفجر كل يوم",
     "تزكّى: شجرة تنمو بقيامك للصلاة",

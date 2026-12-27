@@ -14,6 +14,9 @@ import { getCopy } from "@/i18n";
 
 export const revalidate = 60;
 
+/** Etqan Tutor has its own site: visitors go to it in their language, and its schema names the same product. */
+const TUTOR = { id: "etqan-tutor", site: "https://tutor.etqanpp.com" };
+
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `/projects/${p.id}`,
-    title: p.seo?.metaTitle || `${p.title} — ${p.category.split(" · ")[0]} · ${kind}`,
+    title: p.seo?.metaTitle || (p.id === TUTOR.id && (locale === "ar" ? "إتقان تيوتر: برنامج إدارة أكاديميات القرآن أونلاين" : "Etqan Tutor: management software for online Quran academies")) || `${p.title} — ${p.category.split(" · ")[0]} · ${kind}`,
     description: p.seo?.metaDescription || p.summary,
     image: p.seo?.ogImage || p.image?.src,
     noindex: p.seo?.noindex,
@@ -82,14 +85,18 @@ export default async function ProjectPage({ params }: Params) {
     { label: d.duration, value: project.duration },
   ].filter((f) => f.value);
 
+  const tutor = project.id === TUTOR.id;
+  const liveUrl = tutor ? `${TUTOR.site}/${locale}/` : project.liveUrl;
+
   const schema = {
-    "@type": project.platform.match(/iOS|Android/) ? "SoftwareApplication" : "CreativeWork",
+    "@type": tutor || project.platform.match(/iOS|Android/) ? "SoftwareApplication" : "CreativeWork",
     name: project.title,
     description: project.summary,
     url: absoluteUrl(locale, path),
     inLanguage: locale,
     ...(project.image ? { image: project.image.src.startsWith("http") ? project.image.src : `${SITE_URL}${project.image.src}` } : {}),
     ...(project.platform.match(/iOS|Android/) ? { operatingSystem: "iOS, Android", applicationCategory: "MobileApplication" } : {}),
+    ...(tutor ? { "@id": `${TUTOR.site}/#software`, sameAs: liveUrl, operatingSystem: "Web", applicationCategory: "BusinessApplication" } : {}),
     // Only ETQAN's own projects claim ETQAN as creator; team experience is described, not attributed.
     ...(team ? {} : { creator: { "@id": `${SITE_URL}/#organization` } }),
   };
@@ -227,11 +234,11 @@ export default async function ProjectPage({ params }: Params) {
           )}
           <div className="flex flex-wrap gap-4 text-[11px] font-bold tracking-widest">
             {[
-              { href: project.liveUrl, label: d.visitSite },
+              { href: liveUrl, label: d.visitSite },
               { href: project.playStoreUrl, label: d.playStore },
               { href: project.appStoreUrl, label: d.appStore },
             ].filter((l) => l.href).map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 rounded-full border border-foreground px-6 py-4">
+              <a key={l.label} href={l.href} target="_blank" rel="noopener" className="group inline-flex items-center gap-3 rounded-full border border-foreground px-6 py-4">
                 {l.label}
                 <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:rotate-45 rtl:-scale-x-100 rtl:group-hover:-rotate-45" />
               </a>

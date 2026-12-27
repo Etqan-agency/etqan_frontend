@@ -26,7 +26,7 @@ ETQAN++ is a software development company based in 6th of October City, Giza, Eg
 
 ## Product
 
-- Etqan Tutor: academy management software (subscriptions, sessions, attendance, invoices, teacher payroll and parent reports), built and run by ETQAN; the online academy Qalamy runs on it: ${SITE_URL}/projects/etqan-tutor
+- Etqan Tutor (إتقان تيوتر): management software for online Quran academies (subscriptions, sessions, attendance, invoices, teacher payroll and parent accounts), built and run by ETQAN: https://tutor.etqanpp.com/ . The online academy Qalamy runs on it. About the project: ${SITE_URL}/projects/etqan-tutor
 
 ## Key pages
 
