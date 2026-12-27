@@ -76,7 +76,7 @@ export default async function ServicePage({ params }: Params) {
     serviceType: service.title,
     url: absoluteUrl(locale, path),
     provider: { "@id": `${SITE_URL}/#organization` },
-    areaServed: ["EG", "SA", "AE"],
+    areaServed: ["EG", "SA"],
     availableLanguage: ["en", "ar"],
     inLanguage: locale,
   };

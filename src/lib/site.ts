@@ -4,7 +4,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.etqanp
 export const SITE_NAME = "ETQAN";
 export const SITE_TITLE = "Custom ERP & CRM Software Development in Egypt | ETQAN";
 export const SITE_DESCRIPTION =
-  "ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and the Gulf.";
+  "ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and Saudi Arabia.";
 
 /** Optional integrations — each is off until its env var is set. */
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";

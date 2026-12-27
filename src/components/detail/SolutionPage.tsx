@@ -32,7 +32,7 @@ export default async function SolutionPage({ solution, locale }: { solution: Sol
     serviceType: c.name,
     url: absoluteUrl(locale, path),
     provider: { "@id": `${SITE_URL}/#organization` },
-    areaServed: ["Egypt", "Saudi Arabia", "United Arab Emirates"].map((name) => ({ "@type": "Country", name })),
+    areaServed: ["Egypt", "Saudi Arabia"].map((name) => ({ "@type": "Country", name })),
     availableLanguage: ["en", "ar"],
     inLanguage: locale,
   };
