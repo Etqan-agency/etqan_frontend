@@ -70,16 +70,17 @@ export default async function Home({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Navbar contact={site.contact} t={t.nav} {...nav} />
       <main id="main" tabIndex={-1}>
-        <PeakHero subtitle={site.subtitle} projectsHref={localePath(locale, "/projects")} t={heroWithTitle(t.hero, site.heroTitle)} p={t.peak} />
-        <TrustedBrands heading={t.brands.heading} stackHeading={t.brands.stackHeading} />
-        <FeaturedWork projects={projects} t={t.work} projectsPath={localePath(locale, "/projects")} teamBadge={t.detail.teamBadge} viewAll={t.detail.allProjects} dir={dirOf(locale)} />
+        <PeakHero subtitle={site.subtitle} whatsapp={site.contact.whatsapp} projectsHref={localePath(locale, "/projects")} t={heroWithTitle(t.hero, site.heroTitle)} p={t.peak} />
         <WhatWeDo
           t={t.whatWeDo}
-          hrefs={(["erp-system-development", "crm-development", "store-inventory-whatsapp-integration"] as const).map((s) => localePath(locale, solutionPath(s)))}
+          hrefs={(["erp-system-development", "crm-development", "inventory-sales-system", "store-inventory-whatsapp-integration"] as const).map((s) => localePath(locale, solutionPath(s)))}
         />
         <FeaturedProduct t={t.product} href={localePath(locale, "/projects/etqan-tutor")} />
+        <FeaturedWork projects={projects} t={t.work} projectsPath={localePath(locale, "/projects")} teamBadge={t.detail.teamBadge} viewAll={t.detail.allProjects} dir={dirOf(locale)} />
         <About text={site.about} t={t.about} href={localePath(locale, "/about")} />
         <Process items={await getProcessCopy(locale)} t={t.process} intro={t.process.intro} />
+        {/* AI is a capability inside the systems, not the headline: the logo strips stay below the offer. */}
+        <TrustedBrands heading={t.brands.heading} stackHeading={t.brands.stackHeading} />
         <Contact contact={site.contact} services={services.map((s) => ({ slug: s.slug, title: s.title }))} t={t.contact} form={t.form} />
       </main>
       <Footer contact={site.contact} services={services} t={t.footer} nav={nav.links} locale={locale} />

@@ -12,7 +12,8 @@ import type { Dictionary } from "@/i18n";
 const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ?? "";
 
 // Stored values stay in English so leads are comparable across languages; labels are localized.
-const BUDGET_VALUES = ["Under $3,000", "$3,000 – $10,000", "$10,000 – $30,000", "$30,000+", "Not sure yet"];
+// "How did you hear about us?" answers.
+const HEARD_VALUES = ["Google search", "AI assistant", "LinkedIn", "Facebook or Instagram", "Recommendation", "Other"];
 
 type Status = { state: "idle" | "sending" } | { state: "error"; message: string };
 
@@ -99,7 +100,6 @@ export default function ContactForm({ services, fallbackEmail, t, defaultService
       track("generate_lead", {
         form_id: "contact",
         service: chosen?.slug ?? (serviceSlug ? "other" : "unspecified"),
-        budget_range: values.budget_range || "unspecified",
         language: body.language,
       });
       form.reset();
@@ -143,10 +143,10 @@ export default function ContactForm({ services, fallbackEmail, t, defaultService
         </select>
       </div>
       <div>
-        <label htmlFor={f("budget_range")} className={label}>{t.budget}</label>
-        <select id={f("budget_range")} name="budget_range" defaultValue="" className={`${field} appearance-none [&>option]:text-navy`}>
-          <option value="">{t.budget}</option>
-          {BUDGET_VALUES.map((v, i) => <option key={v} value={v}>{t.budgets[i] ?? v}</option>)}
+        <label htmlFor={f("heard_about")} className={label}>{t.heard}</label>
+        <select id={f("heard_about")} name="heard_about" defaultValue="" className={`${field} appearance-none [&>option]:text-navy`}>
+          <option value="">{t.heard}</option>
+          {HEARD_VALUES.map((v, i) => <option key={v} value={v}>{t.heardOptions[i] ?? v}</option>)}
         </select>
       </div>
       <div className="md:col-span-2">

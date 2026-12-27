@@ -6,7 +6,7 @@ const en = {
       "ETQAN builds custom ERP and CRM systems for companies in Egypt: sales, inventory, accounts and customers in one system, linked to your store and WhatsApp.",
     /** Official one-line entity statement (docs/seo-geo/20 §1.2): Organization schema and profiles. */
     entity:
-      "ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and the Gulf.",
+      "ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and Saudi Arabia.",
     ogLocale: "en_US",
   },
   a11y: {
@@ -36,7 +36,9 @@ const en = {
     h1Line1: "Custom ERP & CRM Systems",
     h1Line2: "for Companies in",
     h1Accent: "Egypt.",
-    cta: "Build with us",
+    cta: "Tell us how you work",
+    whatsapp: "Message us on WhatsApp",
+    whatsappText: "Hi ETQAN, I need a system for my company. We work in: ... Our biggest problem right now is: ...",
     trust: ["Custom ERP & CRM", "Built in Egypt", "Store & WhatsApp integration", "Arabic & English"],
     phrases: ["Custom ERP", "Custom CRM", "Connected Systems"],
     scroll: "Scroll",
@@ -57,7 +59,7 @@ const en = {
         title: "Custom ERP Systems",
         text: [
           "One system for sales, inventory across multiple warehouses, purchasing, suppliers, accounts and cash, with permissions for every employee.",
-          "Start with one module, such as inventory and sales, and add the rest when you need them.",
+          "Start with one module and add the rest when you need them.",
         ],
       },
       {
@@ -65,6 +67,13 @@ const en = {
         text: [
           "A record for every customer, clear sales stages, quotations and follow-up reminders, so no lead gets lost between chats.",
           "WhatsApp conversations stay linked to the customer's record through the WhatsApp Business Platform.",
+        ],
+      },
+      {
+        title: "Inventory & Sales Systems",
+        text: [
+          "One balance for every item in each warehouse and branch, updated with every sale, purchase, return and transfer.",
+          "See what is running low, and trace stock-count differences through the movement log.",
         ],
       },
       {
@@ -134,8 +143,8 @@ const en = {
     phone: "Phone / WhatsApp",
     need: "What do you need?",
     other: "Something else",
-    budget: "Budget (optional)",
-    budgets: ["Under $3,000", "$3,000 – $10,000", "$10,000 – $30,000", "$30,000+", "Not sure yet"],
+    heard: "How did you hear about us? (optional)",
+    heardOptions: ["Google search", "An AI assistant (ChatGPT, Gemini…)", "LinkedIn", "Facebook or Instagram", "Someone recommended you", "Other"],
     message: "Tell us about your project (optional)",
     hint: "Leave an email or a WhatsApp number — whichever you prefer.",
     privacyNote: "By sending this form, you agree that ETQAN may use your details to reply to your enquiry, as described in our",
@@ -316,7 +325,7 @@ const en = {
     },
     calc: {
       metaTitle: "Project Cost Calculator: Website, App or Software Cost Estimate | ETQAN",
-      metaDescription: "Estimate the cost of a website, mobile app, custom software or UI/UX design project in USD, SAR, AED, KWD or EGP. Get a price range and timeline in two minutes.",
+      metaDescription: "Estimate the cost of a website, mobile app, custom software or UI/UX design project. Pick the type, size and features to see an estimated range and timeline in two minutes.",
       eyebrow: "Cost calculator",
       h1: "Project cost calculator",
       intro: "Estimate what your website, mobile app or custom system may cost. Answer four quick steps and see a price range and timeline instantly. No email needed to see the result.",
@@ -375,8 +384,8 @@ const en = {
       },
       faqs: [
         { question: "How accurate is the project cost calculator?", answer: "It gives a realistic planning range based on the type, size and features you choose. The final price depends on your exact scope, so treat it as a starting point and ask for a proposal." },
-        { question: "How much does a mobile app cost?", answer: "As a typical guide, a small app is roughly $2,000 to $7,000, a medium app $7,000 to $20,000, and a large app or platform starts at $20,000 with no fixed ceiling. Use the calculator to see your own range." },
-        { question: "How much does a website cost?", answer: "A small company website typically costs about $800 to $3,000, an online store or feature-rich site about $3,000 to $10,000, and a custom web platform starts at $10,000." },
+        { question: "How much does a mobile app cost?", answer: "It depends on the number of screens and features, whether you need accounts or payments, the admin dashboard, and the systems it connects to. Pick your options in the calculator to see an estimated range, then ask for a written proposal for your exact scope." },
+        { question: "How much does a website cost?", answer: "It depends on the number of distinct pages, languages, the content management system, payment and shipping if it is a store, and integrations. A company site is simpler than a store, and a store is simpler than a custom platform." },
         { question: "Why are prices different for Egypt and the Gulf?", answer: "Projects aimed at the Egyptian market usually land lower than comparable Gulf projects. The calculator applies a different factor per market, and you can change the currency." },
         { question: "Do I need to share my email to see the estimate?", answer: "No. The estimate appears instantly. You only leave your details if you want us to send a proper proposal." },
       ],

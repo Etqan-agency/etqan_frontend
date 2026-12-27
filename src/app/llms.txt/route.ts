@@ -11,7 +11,7 @@ const SYSTEM_PAGES = SOLUTIONS.map(
 
 const BODY = `# ETQAN++ (Etqan, إتقان)
 
-> ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and the Gulf.
+> ETQAN++ (Etqan, إتقان) is an Egyptian software company that builds custom ERP, CRM and integration systems for businesses in Egypt and Saudi Arabia.
 
 ETQAN++ is a software development company based in 6th of October City, Giza, Egypt. It builds custom business software for small and mid-sized companies: ERP systems for sales, inventory, purchasing and accounts; CRM systems for customers, quotations and follow-up; and integrations that connect online stores, inventory, WhatsApp and third-party APIs in one system. Where it genuinely saves time, AI capabilities such as summarising a customer conversation are added inside the system, with an employee reviewing the result. Projects start with one module and grow in phases. The team works in Arabic and English.
 

@@ -285,55 +285,49 @@ function DropdownItem({
         />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={id}
-            key="panel"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="absolute inset-x-0 top-full border-b border-border bg-background shadow-[0_30px_60px_-30px_rgba(8,20,45,0.25)]"
-          >
-            <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-12 md:px-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-primary">{link.label}</p>
-                <p className="mt-5 max-w-sm text-2xl font-medium leading-snug tracking-[-0.03em]">{menu.overview}</p>
+      {/* Always rendered, so the service links are in the server HTML; `invisible` keeps it out of the tab order when closed. */}
+      <div
+        id={id}
+        className={`absolute inset-x-0 top-full border-b border-border bg-background shadow-[0_30px_60px_-30px_rgba(8,20,45,0.25)] duration-300 ease-premium ${
+          open ? "visible translate-y-0 opacity-100 transition-[opacity,translate]" : "invisible -translate-y-2 opacity-0 transition-[opacity,translate,visibility]"
+        }`}
+      >
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-12 md:px-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-primary">{link.label}</p>
+            <p className="mt-5 max-w-sm text-2xl font-medium leading-snug tracking-[-0.03em]">{menu.overview}</p>
+            <Link
+              href={link.href}
+              data-menu-item
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="mt-8 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-primary hover:underline"
+            >
+              {menu.allServices}
+              <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+            </Link>
+          </div>
+          <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+            {items.map((c, i) => (
+              <li key={c.href} className="border-t border-border">
                 <Link
-                  href={link.href}
+                  href={c.href}
                   data-menu-item
-                  aria-current={pathname === link.href ? "page" : undefined}
-                  className="mt-8 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-primary hover:underline"
+                  aria-current={pathname === c.href ? "page" : undefined}
+                  className="group/item flex gap-5 py-5 focus-visible:outline-offset-4"
                 >
-                  {menu.allServices}
-                  <span aria-hidden className="inline-block rtl:-scale-x-100">→</span>
+                  <span aria-hidden className="pt-1 text-[11px] font-medium tracking-widest text-primary">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="min-w-0">
+                    <span className={`block text-lg font-medium tracking-[-0.02em] transition-colors group-hover/item:text-primary ${pathname === c.href ? "text-primary" : ""}`}>
+                      {c.label}
+                    </span>
+                    {c.description && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">{c.description}</span>}
+                  </span>
                 </Link>
-              </div>
-              <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
-                {items.map((c, i) => (
-                  <li key={c.href} className="border-t border-border">
-                    <Link
-                      href={c.href}
-                      data-menu-item
-                      aria-current={pathname === c.href ? "page" : undefined}
-                      className="group/item flex gap-5 py-5 focus-visible:outline-offset-4"
-                    >
-                      <span aria-hidden className="pt-1 text-[11px] font-medium tracking-widest text-primary">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="min-w-0">
-                        <span className={`block text-lg font-medium tracking-[-0.02em] transition-colors group-hover/item:text-primary ${pathname === c.href ? "text-primary" : ""}`}>
-                          {c.label}
-                        </span>
-                        {c.description && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted">{c.description}</span>}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </li>
   );
 }

@@ -146,6 +146,7 @@ const ERP: Solution = {
       },
       faqs: [
         { question: "كم تكلفة برمجة نظام ERP في مصر؟", answer: "لا يوجد رقم واحد يناسب كل الشركات. التكلفة تتحدد حسب عدد الأقسام، وتعقيد الخطوات والموافقات، والأنظمة المطلوب الربط معها، وحجم البيانات القديمة المطلوب نقلها. بعد مكالمة قصيرة نرسل لك عرضاً مكتوباً بالنطاق والمراحل، والبدء بقسم واحد يجعل المرحلة الأولى أصغر." },
+        { question: "كم يستغرق بناء نظام ERP مخصص؟", answer: "لا توجد مدة واحدة. المدة تتحدد بعدد الأقسام، وتعقيد خطوات العمل والصلاحيات، والربط المطلوب، وحالة البيانات القديمة. لذلك نبدأ بقسم واحد ونتفق على مدته كتابةً قبل البدء، ثم نضيف الباقي على مراحل." },
         { question: "ما أول قسم نبدأ به في نظام ERP؟", answer: "ابدأ بالقسم الذي يسبب أكبر مشكلة يومية. في شركات التجارة والتوزيع يكون غالباً المخازن والمبيعات، وفي شركات الخدمات قد يكون عروض الأسعار ومتابعة العملاء. بعد استقراره تُضاف الحسابات أو المشتريات على نفس النظام." },
         { question: "هل يعمل النظام مع أكثر من فرع ومخزن؟", answer: "نعم. النظام يعمل من المتصفح، فتستخدم الفروع والمخازن نفس البيانات في نفس الوقت. ولكل مستخدم صلاحيات تحدد الفرع أو المخزن الذي يراه ويعدّل عليه." },
         { question: "هل يمكن نقل بياناتنا من Excel أو من برنامج قديم؟", answer: "غالباً نعم. ننظف البيانات ونراجع المكرر والناقص، ثم نطابقها مع شكل النظام الجديد. تراجع أنت عينة منها قبل التشغيل، ولهذا نبدأ هذه الخطوة مبكراً." },
@@ -222,6 +223,7 @@ const ERP: Solution = {
       },
       faqs: [
         { question: "How much does a custom ERP system cost in Egypt?", answer: "There is no single figure that fits every company. Cost depends on the number of modules, how complex the steps and approvals are, the systems to integrate and how much old data has to be moved. After a short call we send a written quote with the scope and phases, and starting with one module keeps the first phase smaller." },
+        { question: "How long does it take to build a custom ERP?", answer: "There is no single duration. It depends on the number of modules, how complex your steps and permissions are, the integrations you need, and the state of your old data. So we start with one module, agree its timeline in writing before work begins, and add the rest in phases." },
         { question: "Which ERP module should we start with?", answer: "Start with the one that causes the most daily trouble. For trading and distribution companies that is often inventory and sales; for service companies it may be quotations and customer follow-up. Accounts or purchasing can then be added on the same system." },
         { question: "Does the ERP work across several branches and warehouses?", answer: "Yes. The system runs in the browser, so branches and warehouses use the same data at the same time. Each user's permissions set which branch or warehouse they can see and edit." },
         { question: "Can you move our data from Excel or an old system?", answer: "Usually, yes. We clean the data, review duplicates and gaps, and match it to the new structure. You check a sample before going live, which is why this step starts early." },
@@ -304,6 +306,7 @@ const CRM: Solution = {
       },
       faqs: [
         { question: "كم سعر برنامج CRM في مصر؟", answer: "البرنامج الجاهز يُحسب غالباً باشتراك حسب عدد المستخدمين. أما CRM المخصص فتتحدد تكلفته حسب مراحل البيع، والربط مع الواتساب أو أنظمة أخرى، والتقارير، والبيانات المطلوب نقلها. نرسل لك عرضاً مكتوباً بعد مكالمة قصيرة، ونقول لك بوضوح إذا كان الجاهز يكفيك." },
+        { question: "كم يستغرق بناء برنامج CRM مخصص؟", answer: "تتحدد المدة بعدد مراحل البيع والصلاحيات، والربط مع الواتساب أو أنظمة أخرى، والتقارير، وحالة بيانات العملاء الحالية. نبدأ بملف العميل والمتابعة، ونتفق على مدة هذه المرحلة كتابةً قبل البدء، ثم نضيف الباقي." },
         { question: "هل يمكن ربط CRM بالواتساب؟", answer: "نعم، عبر منصة واتساب للأعمال (WhatsApp Business API) من خلال Meta أو مزود معتمد. تُحفظ المحادثة في ملف العميل وتُسند إلى الموظف المسؤول. الرسائل التي تبدأها الشركة تحتاج قوالب توافق عليها Meta، وموافقة العميل على استقبالها، ولمنصة واتساب رسوم مستقلة." },
         { question: "هل تبقى بيانات العملاء إذا ترك الموظف الشركة؟", answer: "نعم. بيانات العميل ومتابعاته محفوظة في نظام الشركة وليس على موبايل الموظف. عند مغادرته يُغلق حسابه ويُنقل عملاؤه إلى زميل مع كل السجل السابق." },
         { question: "هل يستطيع المندوب استخدام النظام من الموبايل؟", answer: "نعم، يعمل النظام من متصفح الموبايل بنفس الصلاحيات. ويمكن إضافة تطبيق موبايل في مرحلة لاحقة إذا احتاج الشغل إليه." },
@@ -380,6 +383,7 @@ const CRM: Solution = {
       },
       faqs: [
         { question: "How much does a CRM system cost in Egypt?", answer: "Ready-made CRMs are usually charged as a subscription per user. A custom CRM depends on your sales stages, the WhatsApp or other integrations, the reports and the data to be moved. We send a written quote after a short call, and we tell you plainly if a ready-made product is enough." },
+        { question: "How long does it take to build a custom CRM?", answer: "It depends on your sales stages and permissions, the WhatsApp or other integrations, the reports, and the state of your customer data. We start with customer records and follow-up, agree that phase's timeline in writing before work begins, and add the rest later." },
         { question: "Can the CRM connect to WhatsApp?", answer: "Yes, through the WhatsApp Business API, via Meta or an approved provider. Conversations are saved in the customer record and assigned to the right person. Messages the company starts need templates approved by Meta and the customer's consent, and the WhatsApp platform has its own separate charges." },
         { question: "Do we keep customer data when an employee leaves?", answer: "Yes. Customer details and follow-ups are stored in the company's system, not on the employee's phone. When someone leaves, their account is closed and their customers move to a colleague with the full history." },
         { question: "Can sales reps use it on their phones?", answer: "Yes, the system runs in the phone browser with the same permissions. A mobile app can be added in a later phase if the work needs one." },

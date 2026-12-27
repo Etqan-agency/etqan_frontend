@@ -18,8 +18,8 @@ const MODES: FieldMode[] = ["Dots", "Lines", "Mesh"];
  * (theme, field style, strength, density, pulse, gravity). The page's fixed navbar sits on top of it.
  */
 export default function PeakHero({
-  subtitle, projectsHref, t, p,
-}: { subtitle: string; projectsHref: string; t: Dictionary["hero"]; p: Dictionary["peak"] }) {
+  subtitle, projectsHref, whatsapp, t, p,
+}: { subtitle: string; projectsHref: string; whatsapp: string; t: Dictionary["hero"]; p: Dictionary["peak"] }) {
   const light = useTheme() === "light"; // site-wide theme (dark by default)
   // Gravity switch: blue (on) = cards float, grey (off) = gravity pulls them down
   const [floating, setFloating] = useState(true);
@@ -31,7 +31,7 @@ export default function PeakHero({
   const lenis = useLenis();
   const [compact, setCompact] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 900px)");
+    const mq = window.matchMedia("(max-width: 1439px)");
     const sync = () => setCompact(mq.matches);
     sync(); mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
@@ -45,18 +45,18 @@ export default function PeakHero({
     else document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // Two side columns that start below the headline, so no card ever covers it or the buttons.
   const wide: CardDef[] = [
-    { id: "light", label: p.switchLabel, fx: 0.12, fy: 0.19, children: <Switch label={p.light} checked={light} onChange={(v) => setTheme(v ? "light" : "dark")} /> },
-    { id: "seg", label: p.segmented, fx: 0.88, fy: 0.22, children: <Segmented options={MODES.map((m, i) => ({ value: m, label: p.modes[i] }))} value={mode} onChange={setMode} /> },
-    { id: "range", label: p.range, fx: 0.16, fy: 0.62, extra: <b className="val">{range}</b>, children: <Range value={range} onChange={setRange} /> },
-    { id: "hold", label: p.hold, fx: 0.84, fy: 0.6, children: <HoldButton label={p.holdLabel} doneLabel={p.holdDone} /> },
-    { id: "step", label: p.stepper, fx: 0.33, fy: 0.88, children: <Stepper value={step} min={1} max={9} onChange={setStep} /> },
-    { id: "grav", label: p.switchLabel, fx: 0.67, fy: 0.87, children: <Switch label={p.gravity} checked={floating} onChange={setFloating} /> },
+    { id: "light", label: p.switchLabel, fx: 0.12, fy: 0.54, children: <Switch label={p.light} checked={light} onChange={(v) => setTheme(v ? "light" : "dark")} /> },
+    { id: "seg", label: p.segmented, fx: 0.88, fy: 0.54, children: <Segmented options={MODES.map((m, i) => ({ value: m, label: p.modes[i] }))} value={mode} onChange={setMode} /> },
+    { id: "range", label: p.range, fx: 0.15, fy: 0.72, extra: <b className="val">{range}</b>, children: <Range value={range} onChange={setRange} /> },
+    { id: "hold", label: p.hold, fx: 0.85, fy: 0.72, children: <HoldButton label={p.holdLabel} doneLabel={p.holdDone} /> },
+    { id: "step", label: p.stepper, fx: 0.12, fy: 0.9, children: <Stepper value={step} min={1} max={9} onChange={setStep} /> },
+    { id: "grav", label: p.switchLabel, fx: 0.88, fy: 0.9, children: <Switch label={p.gravity} checked={floating} onChange={setFloating} /> },
   ];
-  // Small screens: three cards tucked at the edges so the copy stays readable.
+  // Small screens: two cards below the copy, so nothing ever covers the headline.
   const compactCards: CardDef[] = [
-    { ...wide[0], fx: 0.3, fy: 0.1 },
-    { ...wide[4], fx: 0.27, fy: 0.9 },
+    { ...wide[0], fx: 0.27, fy: 0.9 },
     { ...wide[5], fx: 0.73, fy: 0.9 },
   ];
   const cards = compact ? compactCards : wide;
@@ -68,12 +68,13 @@ export default function PeakHero({
 
       <div className="copy">
         <h1>
-          <span className="thin">{t.h1Line1}</span><br />
+          <span className="thin">{t.h1Line1}</span>{" "}<br />
           <span className="thin">{t.h1Line2} </span><strong>{t.h1Accent}</strong>
         </h1>
         <p className="sub">{subtitle}</p>
         <div className="ctas">
-          <a href="#contact" onClick={goContact} data-cta="hero_primary" className="pill solid">{t.cta}</a>
+          <a href={`${whatsapp}?text=${encodeURIComponent(t.whatsappText)}`} target="_blank" rel="noreferrer" data-cta="hero_whatsapp" className="pill solid">{t.whatsapp}</a>
+          <a href="#contact" onClick={goContact} data-cta="hero_primary" className="pill">{t.cta}</a>
           <Link href={projectsHref} className="pill">{p.seeWork}</Link>
         </div>
         <div className="proof">

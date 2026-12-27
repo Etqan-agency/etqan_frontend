@@ -13,7 +13,7 @@ type Entry = { path: string; priority: number; lastModified?: string; locales?: 
  * when that copy really changes: stamping "now" on every regenerate makes search engines distrust lastmod
  * site-wide, including the accurate dates of services, projects and posts.
  */
-const STATIC_LASTMOD = "2026-12-22";
+const STATIC_LASTMOD = "2026-12-27";
 
 /** The most recent of some ISO dates (and the static date), for index pages listing dated items. */
 const latest = (dates: (string | undefined)[]) =>

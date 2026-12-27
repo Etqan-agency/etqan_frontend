@@ -47,7 +47,6 @@ export default function StructuredData({ contact, description }: { contact: Cont
       areaServed: [
         { "@type": "Country", name: "Egypt" },
         { "@type": "Country", name: "Saudi Arabia" },
-        { "@type": "Country", name: "United Arab Emirates" },
       ],
       availableLanguage: ["en", "ar"],
       openingHoursSpecification: {

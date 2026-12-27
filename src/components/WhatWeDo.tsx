@@ -1,10 +1,10 @@
-import { Boxes, Cpu, Workflow } from "lucide-react";
+import { Boxes, Users, Warehouse, Workflow } from "lucide-react";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n";
 
-const ICONS = [Cpu, Boxes, Workflow];
+const ICONS = [Boxes, Users, Warehouse, Workflow];
 
-/** Homepage "What We Do": the three things ETQAN builds. Copy lives in the dictionary (editable from the dashboard). */
+/** Homepage "What We Do": the systems ETQAN builds. Copy lives in the dictionary (editable from the dashboard). */
 export default function WhatWeDo({ t, hrefs = [] }: { t: Dictionary["whatWeDo"]; hrefs?: string[] }) {
   return (
     <section id="what-we-do" className="border-t border-border px-6 py-24 md:px-10 md:py-40">
@@ -16,7 +16,7 @@ export default function WhatWeDo({ t, hrefs = [] }: { t: Dictionary["whatWeDo"];
           <p className="max-w-xl text-lg leading-relaxed text-muted lg:col-span-6 lg:justify-self-end">{t.intro}</p>
         </div>
 
-        <ul className="grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-3">
+        <ul className="grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-2 xl:grid-cols-4">
           {t.items.map((item, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (

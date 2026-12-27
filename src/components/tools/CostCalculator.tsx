@@ -56,11 +56,11 @@ export default function CostCalculator({ t, locale, fallbackEmail, privacy }: { 
   const f = (n: string) => `${id}-${n}`;
   const started = useRef(false);
 
-  const [type, setType] = useState<ProjectType>("app");
+  const [type, setType] = useState<ProjectType>("software");
   const [size, setSize] = useState<Size>("small");
   const [features, setFeatures] = useState<FeatureId[]>([]);
-  const [market, setMarket] = useState<Market>("saudi");
-  const [currency, setCurrency] = useState<Currency>("SAR");
+  const [market, setMarket] = useState<Market>("egypt");
+  const [currency, setCurrency] = useState<Currency>("EGP");
   const [status, setStatus] = useState<{ state: "idle" | "sending" } | { state: "error"; message: string }>({ state: "idle" });
 
   const markStart = () => {

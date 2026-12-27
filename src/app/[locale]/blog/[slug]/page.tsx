@@ -40,9 +40,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
   return {
     ...meta,
-    openGraph: { ...meta.openGraph, type: "article", publishedTime: post.publishedAt, modifiedTime: post.updatedAt, authors: post.byline ? [post.byline.slug ? absoluteUrl(locale, `/authors/${post.byline.slug}`) : post.byline.name] : undefined },
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: post.publishedAt, modifiedTime: latest(post.publishedAt, post.updatedAt), authors: post.byline ? [post.byline.slug ? absoluteUrl(locale, `/authors/${post.byline.slug}`) : post.byline.name] : undefined },
   };
 }
+
+/** A scheduled post is edited before it goes live; its "modified" date must not be earlier than its publish date. */
+const latest = (a?: string, b?: string) => (a && b ? (new Date(a) > new Date(b) ? a : b) : (b ?? a));
+
+/** The post slug an href points to when it is one of our own articles, in either language. */
+const blogSlug = (href?: string) => href?.replace(SITE_URL, "").match(/^\/(?:ar\/)?blog\/([^/?#]+)/)?.[1];
 
 export default async function BlogPostPage({ params }: Params) {
   const { locale: raw, slug } = await params;
@@ -55,6 +61,14 @@ export default async function BlogPostPage({ params }: Params) {
   const b = t.blog;
   const path = `/blog/${post.slug}`;
   const authorPath = post.byline?.slug ? `/authors/${post.byline.slug}` : undefined;
+  const modifiedAt = latest(post.publishedAt, post.updatedAt);
+  // Articles link to others that are still scheduled. Those links show as plain text until the target is
+  // published (this page revalidates every minute). An empty list means the API failed: keep every link.
+  const live = new Set(all.map((p) => p.slug));
+  const isPending = (href?: string) => {
+    const target = blogSlug(href);
+    return !!target && live.size > 0 && !live.has(target);
+  };
   const tagSlugs = new Set(post.tags.map((x) => x.slug));
   const related = all
     .filter((p) => p.slug !== post.slug)
@@ -69,7 +83,7 @@ export default async function BlogPostPage({ params }: Params) {
     mainEntityOfPage: absoluteUrl(locale, path),
     inLanguage: locale,
     datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
+    dateModified: modifiedAt,
     ...(post.cover ? { image: post.cover.startsWith("http") ? post.cover : `${SITE_URL}${post.cover}` } : {}),
     author: post.byline
       ? {
@@ -120,7 +134,12 @@ export default async function BlogPostPage({ params }: Params) {
           </div>
         )}
         <div className="prose-etqan mx-auto max-w-3xl px-6 py-16 md:py-24">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{ a: ({ href, title, children }) => (isPending(href) ? <span>{children}</span> : <a href={href} title={title}>{children}</a>) }}
+          >
+            {post.body}
+          </ReactMarkdown>
         </div>
       </article>
 
