@@ -86,10 +86,10 @@ const en = {
     cardLabel: "Academy management system",
     cardTitle: "Etqan Tutor runs a whole online academy from one system.",
     cardText: [
-      "Subscriptions that generate the sessions, attendance for students and teachers, family invoices and teacher payroll, and progress reports that parents can follow.",
+      "Subscriptions that generate the sessions, attendance for students and teachers, family invoices and teacher payroll, and a parent account to follow each child.",
       "It works on the web in Arabic and English, with four portals for the office, teachers, parents and students. Qalamy Academy runs on it.",
     ],
-    pillars: ["Subscriptions & sessions", "Attendance", "Invoices & payroll", "Parent reports"],
+    pillars: ["Subscriptions & sessions", "Attendance", "Invoices & payroll", "Parent accounts"],
     cta: "See Etqan Tutor",
   },
   services: { heading: ["Our", "Expertise"], countLabel: "Disciplines" },
