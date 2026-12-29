@@ -28,10 +28,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {};
   const d = (await getCopy(locale)).detail;
   const kind = p.ownership === "team" ? d.teamBadge : d.etqanProjects;
+  // ETQAN's own projects are titled by what the business does, not by the technology used.
+  const field = p.ownership === "team" ? undefined : p.industry?.split(" · ").pop();
   return pageMetadata({
     locale,
     path: `/projects/${p.id}`,
-    title: p.seo?.metaTitle || `${p.title} — ${p.category.split(" · ")[0]} · ${kind}`,
+    title: p.seo?.metaTitle || (field ? `${p.title}: ${field} · ${kind}` : `${p.title} — ${p.category.split(" · ")[0]} · ${kind}`),
     description: p.seo?.metaDescription || p.summary,
     image: p.seo?.ogImage || p.image?.src,
     noindex: p.seo?.noindex,

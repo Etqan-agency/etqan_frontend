@@ -27,8 +27,23 @@ export function canonicalElsewhere(locale: Locale, path: string, canonical?: str
   return target !== strip(localePath(locale, path));
 }
 
+/** Search results cut descriptions at roughly this length. */
+const DESCRIPTION_MAX = 158;
+
+/**
+ * Shorten a long description for search results: end on a full sentence when enough of the text fits,
+ * otherwise on a whole word. Shorter text is returned unchanged.
+ */
+export function clipDescription(text: string, max = DESCRIPTION_MAX): string {
+  if (text.length <= max) return text;
+  const head = text.slice(0, max);
+  const sentence = Math.max(head.lastIndexOf(". "), head.lastIndexOf("؟ "), head.lastIndexOf("? "));
+  if (sentence >= max * 0.55) return head.slice(0, sentence + 1);
+  return `${head.slice(0, head.lastIndexOf(" ")).replace(/[\s,،:;·]+$/, "")}…`;
+}
+
 export function pageMetadata({
-  locale, path, title, description, image, noindex, absoluteTitle, canonical, locales = LOCALES,
+  locale, path, title, description: fullDescription, image, noindex, absoluteTitle, canonical, locales = LOCALES,
 }: {
   locale: Locale; path: string; title: string; description: string; image?: string; noindex?: boolean;
   /** Dashboard "canonical URL" override (e.g. a syndicated article); defaults to this page. */
@@ -38,6 +53,7 @@ export function pageMetadata({
   /** Languages this page exists in (default: all). Only these get hreflang alternates. */
   locales?: readonly Locale[];
 }): Metadata {
+  const description = clipDescription(fullDescription);
   const t = getDictionary(locale);
   const index = isIndexable(noindex);
   // A page canonicalised to another URL must not also claim hreflang alternates of its own:

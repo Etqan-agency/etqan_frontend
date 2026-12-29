@@ -324,7 +324,7 @@ const en = {
       quizText: "Six quick questions that tell you which one fits your business, and where to start.",
     },
     calc: {
-      metaTitle: "Project Cost Calculator: Website, App or Software Cost Estimate | ETQAN",
+      metaTitle: "Project Cost Calculator: Website, App or Software | ETQAN",
       metaDescription: "Estimate the cost of a website, mobile app, custom software or UI/UX design project. Pick the type, size and features to see an estimated range and timeline in two minutes.",
       eyebrow: "Cost calculator",
       h1: "Project cost calculator",
